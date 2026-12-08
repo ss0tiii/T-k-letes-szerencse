@@ -239,3 +239,23 @@ input {
   border-left: 4px solid var(--ink);
 }
 .start p { margin: 4px 0 0; }
+
+/* ---------- Licitálás módja ---------- */
+.mode-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-btn {
+  font: inherit;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mode-btn small { color: var(--muted); font-size: .8rem; }
+.mode-btn.active { border-color: var(--ink); background: var(--accent); }
+.top-bid { margin: 0; font-size: 1.1rem; }
+@media (max-width: 380px) { .mode-list { grid-template-columns: 1fr; } }

@@ -14,8 +14,11 @@ Témánként 50 elem, öt slottal (slotonként 10 elem).
 
 A JÁTÉK LÉNYEGE
 - Minden téma egy építmény öt slottal (pl. Ország: Főváros, Éghajlat, Gazdaság, Hadsereg, Kultúra).
-- Minden körben egy elem jelenik meg. A licitálás titkos: mindketten írnak, közben átadod a telefont.
-  Passz = 0. A legmagasabb licit nyer, az összeg levonódik a keretből.
+- Minden körben egy elem jelenik meg. Két licitálási mód közül választhattok a beállításoknál:
+  * Titkos licit: mindenki egyszer, titkosan licitál (közben átadod a telefont). Passz = 0.
+  * Nyílt licit: váltott emelések, mindenki látja a legmagasabb licitet. Aki passzol, a kör véget ér,
+    és a legmagasabb licit nyer.
+- A legmagasabb licit nyer, az összeg levonódik a keretből.
 - Döntetlen vagy senki nem licitál: az elem a sor végére kerül (egyszer), másodszor kiesik.
 - Egy játékos legfeljebb öt elemet nyerhet, a játék legfeljebb tíz körös.
 - Pontozás: minden betöltött slot 1 pont. Duplikált slot felesleges (0 pont).

@@ -29,6 +29,7 @@ let cur = "€";              // pénznem jel
 let game = null;            // aktuális játék állapota
 let setupNames = ["Játékos 1", "Játékos 2"];
 let randomIds = new Set();  // mely témák szerepeljenek a véletlenben
+let bidMode = "sealed";     // "sealed" = titkos licit, "open" = nyílt licit
 const app = document.getElementById("app");
 const $ = (sel) => document.querySelector(sel);
 
@@ -59,6 +60,15 @@ function buildPool(theme) {
     recycled: false,
   }));
 }
+
+/** Eddigi legmagasabb licit a körben */
+const topBid = () => Math.max(0, ...game.bids.filter((b) => typeof b === "number"));
+
+/** Nyílt licitnél a legkisebb érvényes következő licit */
+const minNextOpen = () => Math.max(settings.minBid, topBid() + 1);
+
+/** Nyílt licitnél emelhet-e a játékos */
+const canRaiseOpen = (p) => p.items.length < settings.maxItemsPerPlayer && p.budget >= minNextOpen();
 
 /** Egy játékos licitálhat-e még (van keret, és nincs tele az elemlimitje) */
 const canBid = (p) =>
@@ -166,6 +176,18 @@ function renderSetup(msg = "") {
     </div>
 
     <div class="panel">
+      <h2 class="h">Licitálás módja</h2>
+      <div class="mode-list">
+        <button class="mode-btn ${bidMode === "sealed" ? "active" : ""}" data-mode="sealed">
+          <strong>Titkos licit</strong><small>Mindenki egyszer, titkosan licitál.</small>
+        </button>
+        <button class="mode-btn ${bidMode === "open" ? "active" : ""}" data-mode="open">
+          <strong>Nyílt licit</strong><small>Váltott emelések, amíg valaki passzol.</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
       <h2 class="h">Téma választása</h2>
       <div class="theme-list">
         ${config.themes.map((th) => `
@@ -202,6 +224,9 @@ function renderSetup(msg = "") {
     if (ids.length === 0) return renderSetup("Jelölj be legalább egy témát a véletlenhez!");
     startGame(setupNames, ids[Math.floor(Math.random() * ids.length)]);
   };
+  document.querySelectorAll(".mode-btn").forEach((b) => {
+    b.onclick = () => { readNames(); bidMode = b.dataset.mode; renderSetup(); };
+  });
   document.querySelectorAll("[data-rand]").forEach((c) => {
     c.onchange = () => (c.checked ? randomIds.add(c.dataset.rand) : randomIds.delete(c.dataset.rand));
   });
@@ -216,6 +241,7 @@ function startGame(names, themeId) {
     themeGoal: theme.goal || "",
     themeStart: theme.start || "",
     themeId,
+    mode: bidMode,
     slots: theme.slots,
     players: names.map((name) => ({ name, budget: settings.startingBudget, items: [] })),
     queue: shuffle(pool),  // véletlen sorrend
@@ -240,14 +266,20 @@ function nextRound() {
   game.round++;
   game.current = game.queue.shift();
   game.bids = [];
-  game.bidder = 0;
-  game.stage = "cover";
   game.result = null;
   game.message = "";
+  if (game.mode === "open") {
+    // Nyílt licitnél a kezdő játékos körönként váltakozik, nincs átadás
+    game.bidder = (game.round - 1) % game.players.length;
+    game.stage = "bid";
+  } else {
+    game.bidder = 0;
+    game.stage = "cover";
+  }
   render();
 }
 
-/** Egy licit ellenőrzése és mentése */
+/** Titkos licit: mindenki egyszer, titkosan licitál */
 function submitBid(amount) {
   const p = game.players[game.bidder];
   const fail = (msg) => { game.message = msg; render(); };
@@ -255,10 +287,6 @@ function submitBid(amount) {
   if (!Number.isInteger(amount) || amount < 0) return fail("Egész, nem negatív számot adj meg.");
   if (amount > p.budget) return fail(`Nincs elég keret (max. ${money(p.budget)}).`);
   if (amount > 0 && amount < settings.minBid) return fail(`Minimum licit: ${money(settings.minBid)}.`);
-  // Az eddigi licitek legmagasabbját nem kell kiírni, csak nagyobbat lehet tippelni
-  const highest = Math.max(0, ...game.bids.filter((b) => typeof b === "number"));
-  if (amount > 0 && amount <= highest)
-    return fail("Ennél nagyobb összeget kell tippelned, vagy passzolj.");
   if (amount > 0 && p.items.length >= settings.maxItemsPerPlayer)
     return fail(`Elérted a limitet: legfeljebb ${settings.maxItemsPerPlayer} elemet nyerhetsz.`);
 
@@ -273,9 +301,30 @@ function submitBid(amount) {
   }
 }
 
+/** Nyílt licit: váltott emelések, a kör a passznál ér véget */
+function submitOpenBid(amount) {
+  const p = game.players[game.bidder];
+  const fail = (msg) => { game.message = msg; render(); };
+
+  if (!Number.isInteger(amount) || amount < 0) return fail("Egész, nem negatív számot adj meg.");
+  if (amount === 0) return resolveRound();     // passz: a kör véget ér, a legmagasabb licit nyer
+  if (amount < minNextOpen()) return fail(`Legalább ${money(minNextOpen())} kell legyen a licit.`);
+  if (amount > p.budget) return fail(`Nincs elég keret (max. ${money(p.budget)}).`);
+  if (p.items.length >= settings.maxItemsPerPlayer)
+    return fail(`Elérted a limitet: legfeljebb ${settings.maxItemsPerPlayer} elemet nyerhetsz.`);
+
+  game.bids[game.bidder] = amount;
+  game.message = "";
+  game.bidder = (game.bidder + 1) % game.players.length;
+  // Ha a következő játékos már nem tud emelni, a kör véget ér
+  if (!canRaiseOpen(game.players[game.bidder])) return resolveRound();
+  render();
+}
+
 /** Kör kiértékelése: a legmagasabb érvényes licit nyer */
 function resolveRound() {
-  const bids = game.bids;
+  const bids = game.players.map((_, i) => game.bids[i] || 0);
+  game.bids = bids;
   const top = Math.max(...bids);
   const leaders = bids.map((b, i) => (b === top ? i : -1)).filter((i) => i >= 0);
   let result;
@@ -320,7 +369,7 @@ function frame(content, withPlayers = true) {
     <header class="top">
       <div>
         <h1>${esc(game.themeName)}</h1>
-        <small>${esc(t.name || "Tökéletes szerencse")}</small>
+        <small>${esc(t.name || "Tökéletes szerencse")} · ${game.mode === "open" ? "Nyílt licit" : "Titkos licit"}</small>
       </div>
       <div class="round">Kör ${game.round}/${settings.rounds}</div>
     </header>
@@ -376,11 +425,14 @@ function renderCover() {
   $("#ready").onclick = () => { game.stage = "bid"; render(); };
 }
 
-/** Licitmező: segítség a slothoz, gyors gombok, passz */
+/** Licitképernyő: titkos (nincs figyelmeztetés) vagy nyílt (nyílt legmagasabb licittel) */
 function renderBid() {
   const p = game.players[game.bidder];
-  const can = canBid(p);
+  const open = game.mode === "open";
+  const can = open ? canRaiseOpen(p) : canBid(p);
+  const minNext = open ? minNextOpen() : settings.minBid;
   const quick = [1, 5, 10].filter((v) => v <= p.budget);
+  const send = (v) => (open ? submitOpenBid(v) : submitBid(v));
 
   // Segítség: a játékosnak már van-e ebbe a slotba eleme
   const owned = p.items.find((it) => it.slotIdx === game.current.slotIdx);
@@ -388,10 +440,14 @@ function renderBid() {
     ? `Ebben a slotban már van elemed: <em>${esc(owned.title)}</em>. Ez az elem így felesleges lesz.`
     : `Ez a slot még üres nálad, így ez az elem hozzáad az építményedhez.`;
 
+  const topLine = open
+    ? `<p class="top-bid">${topBid() > 0 ? `Legmagasabb licit: <strong>${money(topBid())}</strong>` : "Még nincs licit"}</p>`
+    : "";
+
   const bidControls = can
     ? `<div class="bid-row">
          <span class="cur">${cur}</span>
-         <input id="bid" type="number" inputmode="numeric" min="0" max="${p.budget}" placeholder="0">
+         <input id="bid" type="number" inputmode="numeric" min="${minNext}" max="${p.budget}" placeholder="${minNext}">
        </div>
        <div class="quick">
          ${quick.map((v) => `<button class="chip" data-add="${v}">+${v}</button>`).join("")}
@@ -403,18 +459,19 @@ function renderBid() {
     ${itemHtml()}
     <div class="panel">
       <p><strong>${esc(p.name)}</strong> licitje · keret: <strong>${money(p.budget)}</strong></p>
+      ${topLine}
       <p class="muted small">${hint}</p>
       ${bidControls}
       <p class="error">${esc(game.message)}</p>
       <div class="actions">
         <button class="btn ghost" id="pass">Passz</button>
-        <button class="btn primary" id="submit">${can ? "Licitálok" : "Tovább"}</button>
+        <button class="btn primary" id="submit">${can ? (open ? "Emelek" : "Licitálok") : "Tovább"}</button>
       </div>
     </div>`);
 
   if (!can) {
-    $("#pass").onclick = () => submitBid(0);
-    $("#submit").onclick = () => submitBid(0);
+    $("#pass").onclick = () => send(0);
+    $("#submit").onclick = () => send(0);
     return;
   }
 
@@ -424,13 +481,13 @@ function renderBid() {
       game.message = "Adj meg egy összeget, vagy passzolj.";
       return render();
     }
-    submitBid(Number(input.value));
+    send(Number(input.value));
   };
   document.querySelectorAll("[data-add]").forEach((b) => {
     b.onclick = () => { input.value = (Number(input.value) || 0) + Number(b.dataset.add); input.focus(); };
   });
   $("#clear").onclick = () => { input.value = ""; input.focus(); };
-  $("#pass").onclick = () => submitBid(0);
+  $("#pass").onclick = () => send(0);
   $("#submit").onclick = submit;
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
   input.focus();
