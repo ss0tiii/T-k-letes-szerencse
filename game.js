@@ -3,14 +3,13 @@
 
    Lényeg: minden téma egy "építmény". Öt slotot kell betölteni
    (pl. Ország: Főváros, Éghajlat, Gazdaság, Hadsereg, Kultúra).
-   Minden elem egy slotba tartozik, és minőséget (0–3) meg
-   kulcsszót (synergy tag) hordoz.
+   Minden elem egy slotba tartozik, és kulcsszót (synergy tag) hordoz.
 
    Pontozás:
-   - slotonként a legjobb minőség számít, a duplikált elem felesleges
+   - minden betöltött slot egy pontot ér, a duplikált elem felesleges
    - ha legalább két elemed azonos kulcsszót hordoz, szinergia-bónusz jár
 
-   Elem formátum a themes.json-ban: ["Cím", slotIndex, minőség, "kulcsszó"]
+   Elem formátum a themes.json-ban: ["Cím", slotIndex, "kulcsszó"]
    ========================================================== */
 
 // Alapértelmezett beállítások, ha a themes.json nem adja meg
@@ -21,12 +20,12 @@ const DEFAULTS = {
   minBid: 1,            // minimális licit (0 = passz)
   recycleUnsold: true,  // el nem kelt elem a sor végére kerül (egyszer)
   synergyBonus: 2,      // bónusz kulcsszónként, ha legalább 2 "legjobb" elemed van rá
-  qualityNames: ["rossz", "kevésbé jó", "jó", "nagyon jó"],
+  slotPoints: 1,        // pont minden betöltött slotért
 };
 
 let config = null;          // a teljes themes.json
 let settings = {};          // összefésült beállítások
-let cur = "$";              // pénznem jel
+let cur = "€";              // pénznem jel
 let game = null;            // aktuális játék állapota
 let setupNames = ["Játékos 1", "Játékos 2"];
 let randomIds = new Set();  // mely témák szerepeljenek a véletlenben
@@ -52,11 +51,10 @@ function shuffle(arr) {
 
 /** A téma elemeiből a húzókupacot építi */
 function buildPool(theme) {
-  return (theme.items || []).map(([title, slotIdx, q, tag]) => ({
+  return (theme.items || []).map(([title, slotIdx, tag]) => ({
     title: String(title),
     slotIdx: Number(slotIdx),
     slot: theme.slots[Number(slotIdx)],
-    q: Number(q) || 0,
     tag: tag || "",
     recycled: false,
   }));
@@ -75,14 +73,12 @@ function scoreBuild(p) {
   const best = {};                       // slotIdx -> legjobb elem
   const extras = [];                     // felesleges (duplikált slotú) elemek
   p.items.forEach((it) => {
-    const cur = best[it.slotIdx];
-    if (!cur) best[it.slotIdx] = it;
-    else if (it.q > cur.q) { extras.push(cur); best[it.slotIdx] = it; }
-    else extras.push(it);
+    if (!best[it.slotIdx]) best[it.slotIdx] = it;   // slotonként az első elem
+    else extras.push(it);                           // a többi felesleges
   });
 
   const chosen = Object.values(best);
-  const quality = chosen.reduce((s, it) => s + it.q, 0);
+  const slotPts = chosen.length * settings.slotPoints;
 
   const tagCount = {};
   chosen.forEach((it) => { if (it.tag) tagCount[it.tag] = (tagCount[it.tag] || 0) + 1; });
@@ -91,7 +87,7 @@ function scoreBuild(p) {
     .map(([tag]) => tag);
   const synergyPoints = synergies.length * settings.synergyBonus;
 
-  return { best, extras, quality, synergies, synergyPoints, total: quality + synergyPoints };
+  return { best, extras, slotPts, synergies, synergyPoints, total: slotPts + synergyPoints };
 }
 
 // ---------- Indulás ----------
@@ -116,7 +112,7 @@ function init(raw) {
   }
   config = raw;
   settings = { ...DEFAULTS, ...(raw.settings || {}) };
-  cur = (raw.theme && raw.theme.currency) || "$";
+  cur = (raw.theme && raw.theme.currency) || "€";
   // Alapértelmezetten a "random": true témák szerepelnek a véletlenben
   randomIds = new Set(raw.themes.filter((t) => t.random !== false).map((t) => t.id));
   renderSetup();
@@ -259,6 +255,10 @@ function submitBid(amount) {
   if (!Number.isInteger(amount) || amount < 0) return fail("Egész, nem negatív számot adj meg.");
   if (amount > p.budget) return fail(`Nincs elég keret (max. ${money(p.budget)}).`);
   if (amount > 0 && amount < settings.minBid) return fail(`Minimum licit: ${money(settings.minBid)}.`);
+  // Az eddigi licitek legmagasabbját nem kell kiírni, csak nagyobbat lehet tippelni
+  const highest = Math.max(0, ...game.bids.filter((b) => typeof b === "number"));
+  if (amount > 0 && amount <= highest)
+    return fail("Ennél nagyobb összeget kell tippelned, vagy passzolj.");
   if (amount > 0 && p.items.length >= settings.maxItemsPerPlayer)
     return fail(`Elérted a limitet: legfeljebb ${settings.maxItemsPerPlayer} elemet nyerhetsz.`);
 
@@ -385,7 +385,7 @@ function renderBid() {
   // Segítség: a játékosnak már van-e ebbe a slotba eleme
   const owned = p.items.find((it) => it.slotIdx === game.current.slotIdx);
   const hint = owned
-    ? `Ebben a slotban már van elemed: <em>${esc(owned.title)}</em>. Csak a jobb minőség ér többet.`
+    ? `Ebben a slotban már van elemed: <em>${esc(owned.title)}</em>. Ez az elem így felesleges lesz.`
     : `Ez a slot még üres nálad, így ez az elem hozzáad az építményedhez.`;
 
   const bidControls = can
@@ -464,7 +464,6 @@ function renderEnd() {
     .sort((a, b) => b.total - a.total || b.budget - a.budget);
   const tie = sorted.length > 1 && sorted[0].total === sorted[1].total && sorted[0].budget === sorted[1].budget;
   const verdict = tie ? "Döntetlen!" : `Javasolt győztes: ${esc(sorted[0].name)}`;
-  const qName = (q) => settings.qualityNames[q] || "";
 
   frame(`
     <div class="panel">
@@ -475,7 +474,7 @@ function renderEnd() {
           const rows = game.slots.map((slot, si) => {
             const it = b.best[si];
             return `<li><span class="muted">${esc(slot)}:</span> ${
-              it ? `${esc(it.title)} <span class="muted">(${esc(qName(it.q))})</span>` : "<em class='muted'>hiányzik</em>"
+              it ? `${esc(it.title)}` : "<em class='muted'>hiányzik</em>"
             }</li>`;
           }).join("");
           const extra = b.extras.length

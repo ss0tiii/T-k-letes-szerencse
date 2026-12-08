@@ -5,24 +5,25 @@ Nyisd meg az index.html fájlt böngészőben (telefonon is). Ha a témák nem t
 (file:// módban előfordulhat), válaszd ki a themes.json fájlt a megjelenő mezőben.
 Alternatíva: python3 -m http.server 8000 a mappában, majd http://localhost:8000
 
+TÉMÁK (jelenleg 4)
+- Álom sziget készítés
+- Álom ország készítés
+- Álom város készítés
+- Álom fúvószenekar készítés
+Témánként 50 elem, öt slottal (slotonként 10 elem).
+
 A JÁTÉK LÉNYEGE
-- Minden téma egy építmény (pl. Ország), amelynek öt slotja van: Főváros, Éghajlat,
-  Gazdaság, Hadsereg, Kultúra.
-- Minden körben egy elem jelenik meg, egy slothoz tartozik. Mindketten titokban
-  licitálnak (közben átadod a telefont). Passz = 0.
-- A legmagasabb licit nyer, a licit a keretből levonódik.
+- Minden téma egy építmény öt slottal (pl. Ország: Főváros, Éghajlat, Gazdaság, Hadsereg, Kultúra).
+- Minden körben egy elem jelenik meg. A licitálás titkos: mindketten írnak, közben átadod a telefont.
+  Passz = 0. A legmagasabb licit nyer, az összeg levonódik a keretből.
 - Döntetlen vagy senki nem licitál: az elem a sor végére kerül (egyszer), másodszor kiesik.
 - Egy játékos legfeljebb öt elemet nyerhet, a játék legfeljebb tíz körös.
-- Okos draft: egy üres slot többet ér, mint egy már betöltött. A duplikált elem felesleges,
-  csak a slotonkénti legjobb minőség számít.
-- Szinergia: ha legalább két legjobb elemed ugyanazt a kulcsszót hordozza, bónusz jár.
-- Minőség: gyenge (0), rendben (1), erős (2), kiváló (3). Licitálás közben titkos,
-  a végeredménynél látszik.
+- Pontozás: minden betöltött slot 1 pont. Duplikált slot felesleges (0 pont).
+  Szinergia: ha legalább két slotodban ugyanaz a kulcsszó szerepel, +2 pont kulcsszavanként.
+- Okos draft: az üres slot többet ér, és a kulcsszavakat érdemes összehangolni.
 
 SZERKESZTÉS (themes.json)
-- settings: startingBudget, rounds, maxItemsPerPlayer, minBid, recycleUnsold,
-  synergyBonus, qualityNames
-- theme: a játék neve, alcíme, pénznem
-- themes: minden témához: id, name, random, goal, slots (5 db), items
-  Elem: ["Cím", slotIndex, minőség 0-3, "kulcsszó"]  (kulcsszó lehet üres: "")
-  Új elem: írd be az items listába. Új téma: másold le egy meglévő blokkot.
+- settings: startingBudget, rounds, maxItemsPerPlayer, minBid, recycleUnsold, slotPoints, synergyBonus
+- theme: a játék neve, alcíme, pénznem (€)
+- themes: témák listája. Minden téma: id, name, random, goal, start, slots (5 db), items
+  Elem: ["Cím", slotIndex, "kulcsszó"]  (a kulcsszó lehet üres: "")
