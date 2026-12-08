@@ -347,6 +347,7 @@ function nextRound() {
   game.bids = [];
   game.result = null;
   game.message = "";
+  game.noBidPasses = 0;
   if (game.mode === "open") {
     // Nyílt licitnél a kezdő játékos körönként váltakozik, nincs átadás
     game.bidder = game.starts % game.players.length;
@@ -387,7 +388,14 @@ function submitOpenBid(amount) {
   const fail = (msg) => { game.message = msg; render(); };
 
   if (!Number.isInteger(amount) || amount < 0) return fail("Egész, nem negatív számot adj meg.");
-  if (amount === 0) return resolveRound();     // passz: a kör véget ér, a legmagasabb licit nyer
+  if (amount === 0) {
+    if (topBid() > 0) return resolveRound();     // van licit: a passz véget vet a körnek, a legmagasabb licit nyer
+    // Még nincs licit: a 0 csak azt jelenti, hogy nem kezdek licitálni, a kör a másiknál folytatódik
+    game.noBidPasses++;
+    if (game.noBidPasses >= game.players.length) return resolveRound();   // mindketten kihagyták
+    game.bidder = (game.bidder + 1) % game.players.length;
+    return render();
+  }
   if (amount < minNextOpen()) return fail(`Legalább ${money(minNextOpen())} kell legyen a licit.`);
   if (amount > p.budget) return fail(`Nincs elég keret (max. ${money(p.budget)}).`);
   if (p.items.length >= settings.maxItemsPerPlayer)
