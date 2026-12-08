@@ -29,7 +29,8 @@ let cur = "€";              // pénznem jel
 let game = null;            // aktuális játék állapota
 let setupNames = ["Játékos 1", "Játékos 2"];
 let randomIds = new Set();  // mely témák szerepeljenek a véletlenben
-let bidMode = "sealed";     // "sealed" = titkos licit, "open" = nyílt licit
+let bidMode = "open";       // "open" = nyílt (publikus) licit, "sealed" = titkos licit
+let vsBot = false;          // true = a 2. játékos a robot
 let lengthId = "rovid";     // a választott játszmahossz azonosítója
 
 /** Játszmahossz: 10 kör / 20 € vagy 20 kör / 40 € */
@@ -84,6 +85,36 @@ const minNextOpen = () => Math.max(settings.minBid, topBid() + 1);
 
 /** Nyílt licitnél emelhet-e a játékos */
 const canRaiseOpen = (p) => p.items.length < settings.maxItemsPerPlayer && p.budget >= minNextOpen();
+
+/** Véletlen egész szám [a, b] közt */
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+/** A robot (2. játékos) köre-e */
+const isBotTurn = () =>
+  !!game && game.vsBot && game.bidder === 1 &&
+  (game.stage === "cover" || game.stage === "bid");
+
+/** Robot: nyílt módban emel vagy passzol, titkos módban egyszer tippel */
+function botTurn() {
+  if (!isBotTurn()) return;
+  const bot = game.players[1];
+  if (game.mode === "open") {
+    const minNext = minNextOpen();
+    if (!canRaiseOpen(bot) || Math.random() < 0.25) return submitOpenBid(0);
+    return submitOpenBid(randInt(minNext, Math.min(bot.budget, minNext + 3)));
+  }
+  if (!canBid(bot) || Math.random() < 0.3) return submitBid(0);
+  const cap = Math.min(bot.budget, Math.max(settings.minBid, Math.floor(bot.budget * 0.5)));
+  return submitBid(randInt(settings.minBid, cap));
+}
+
+/** Robot köre alatt várakozó képernyő */
+function renderBotWait() {
+  frame(`
+    <div class="panel center">
+      <p><strong>Robot</strong> gondolkodik…</p>
+    </div>`);
+}
 
 /** Egy játékos licitálhat-e még (van keret, és nincs tele az elemlimitje) */
 const canBid = (p) =>
@@ -186,9 +217,22 @@ function renderSetup(msg = "") {
       <label>1. játékos
         <input id="n1" value="${esc(setupNames[0])}" maxlength="20">
       </label>
+      ${vsBot ? `<p class="muted small">Ellenfél: <strong>Robot</strong></p>` : `
       <label>2. játékos
         <input id="n2" value="${esc(setupNames[1])}" maxlength="20">
-      </label>
+      </label>`}
+    </div>
+
+    <div class="panel">
+      <h2 class="h">Ellenfél</h2>
+      <div class="mode-list">
+        <button class="mode-btn ${!vsBot ? "active" : ""}" data-opp="human">
+          <strong>Két játékos</strong><small>Egy eszközön, átadással.</small>
+        </button>
+        <button class="mode-btn ${vsBot ? "active" : ""}" data-opp="bot">
+          <strong>Robot ellen</strong><small>A gép véletlenszerűen licitál.</small>
+        </button>
+      </div>
     </div>
 
     <div class="panel">
@@ -204,11 +248,11 @@ function renderSetup(msg = "") {
     <div class="panel">
       <h2 class="h">Licitálás módja</h2>
       <div class="mode-list">
-        <button class="mode-btn ${bidMode === "sealed" ? "active" : ""}" data-mode="sealed">
-          <strong>Titkos licit</strong><small>Mindenki egyszer, titkosan licitál.</small>
-        </button>
         <button class="mode-btn ${bidMode === "open" ? "active" : ""}" data-mode="open">
           <strong>Nyílt licit</strong><small>Váltott emelések, amíg valaki passzol.</small>
+        </button>
+        <button class="mode-btn ${bidMode === "sealed" ? "active" : ""}" data-mode="sealed">
+          <strong>Titkos licit</strong><small>Mindenki egyszer, titkosan licitál.</small>
         </button>
       </div>
     </div>
@@ -239,7 +283,8 @@ function renderSetup(msg = "") {
 
   // A nevek mindig a beírt értékkel indítanak
   const readNames = () => {
-    setupNames = [$("#n1").value.trim() || "Játékos 1", $("#n2").value.trim() || "Játékos 2"];
+    const second = vsBot ? "Robot" : ($("#n2").value.trim() || "Játékos 2");
+    setupNames = [$("#n1").value.trim() || "Játékos 1", second];
   };
   document.querySelectorAll(".theme-btn").forEach((b) => {
     b.onclick = () => { readNames(); startGame(setupNames, b.dataset.id); };
@@ -250,6 +295,9 @@ function renderSetup(msg = "") {
     if (ids.length === 0) return renderSetup("Jelölj be legalább egy témát a véletlenhez!");
     startGame(setupNames, ids[Math.floor(Math.random() * ids.length)]);
   };
+  document.querySelectorAll("[data-opp]").forEach((b) => {
+    b.onclick = () => { readNames(); vsBot = b.dataset.opp === "bot"; renderSetup(); };
+  });
   document.querySelectorAll("[data-len]").forEach((b) => {
     b.onclick = () => { readNames(); applyLength(b.dataset.len); renderSetup(); };
   });
@@ -271,6 +319,7 @@ function startGame(names, themeId) {
     themeStart: theme.start || "",
     themeId,
     mode: bidMode,
+    vsBot,
     starts: 0,
     slots: theme.slots,
     players: names.map((name) => ({ name, budget: settings.startingBudget, items: [] })),
@@ -392,6 +441,11 @@ function resolveRound() {
 // ---------- Megjelenítés ----------
 function render() {
   if (!game) return;
+  if (isBotTurn()) {
+    renderBotWait();
+    setTimeout(botTurn, 700);   // a robot rövid gondolkodás után licitál
+    return;
+  }
   const views = { cover: renderCover, bid: renderBid, reveal: renderReveal, end: renderEnd };
   views[game.stage]();
 }
