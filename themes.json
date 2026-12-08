@@ -6,7 +6,12 @@
     "minBid": 1,
     "recycleUnsold": true,
     "synergyBonus": 2,
-    "qualityNames": ["gyenge", "rendben", "erős", "kiváló"]
+    "qualityNames": [
+      "gyenge",
+      "rendben",
+      "erős",
+      "kiváló"
+    ]
   },
   "theme": {
     "name": "Tökéletes szerencse",
@@ -14,236 +19,2231 @@
     "currency": "$"
   },
   "themes": [
-    { "id": "orszag", "name": "Ország", "random": true,
+    {
+      "id": "orszag",
+      "name": "Ország",
+      "random": true,
       "goal": "Építsd fel a legjobb országot!",
-      "slots": ["Főváros", "Éghajlat", "Gazdaság", "Hadsereg", "Kultúra"],
+      "slots": [
+        "Főváros",
+        "Éghajlat",
+        "Gazdaság",
+        "Hadsereg",
+        "Kultúra"
+      ],
       "items": [
-        ["Történelmi főváros kastélyokkal", 0, 3, "művészi"], ["Élénk nagyváros, bővülő metróval", 0, 1, "gazdag"], ["Vízparti kikötőváros", 0, 2, "tengeri"],
-        ["Mediterrán napsütés", 1, 3, "tengeri"], ["Üdítő hegyi levegő", 1, 2, "hegyi"], ["Kiszámítható, mérsékelt időjárás", 1, 0, ""],
-        ["Olajtermelés a tengerparton", 2, 3, "gazdag"], ["Virágzó turizmus", 2, 2, "tengeri"], ["Kis, de stabil bányaipar", 2, 1, "hegyi"],
-        ["Állandó, modern hadsereg", 3, 3, "háborús"], ["Gyors reagálású határőrség", 3, 2, "hegyi"], ["Önkéntes polgárőrség", 3, 0, ""],
-        ["Gazdag népzenei hagyomány", 4, 3, "művészi"], ["Szívós, ősi mítoszok", 4, 2, "hegyi"], ["Egyszerű, nyitott közösségi élet", 4, 0, ""]
-      ]
+        [
+          "Történelmi főváros kastélyokkal",
+          0,
+          3,
+          "művészi"
+        ],
+        [
+          "Élénk nagyváros, bővülő metróval",
+          0,
+          1,
+          "gazdag"
+        ],
+        [
+          "Vízparti kikötőváros",
+          0,
+          2,
+          "tengeri"
+        ],
+        [
+          "Mediterrán napsütés",
+          1,
+          3,
+          "tengeri"
+        ],
+        [
+          "Üdítő hegyi levegő",
+          1,
+          2,
+          "hegyi"
+        ],
+        [
+          "Kiszámítható, mérsékelt időjárás",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Olajtermelés a tengerparton",
+          2,
+          3,
+          "gazdag"
+        ],
+        [
+          "Virágzó turizmus",
+          2,
+          2,
+          "tengeri"
+        ],
+        [
+          "Kis, de stabil bányaipar",
+          2,
+          1,
+          "hegyi"
+        ],
+        [
+          "Állandó, modern hadsereg",
+          3,
+          3,
+          "háborús"
+        ],
+        [
+          "Gyors reagálású határőrség",
+          3,
+          2,
+          "hegyi"
+        ],
+        [
+          "Önkéntes polgárőrség",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Gazdag népzenei hagyomány",
+          4,
+          3,
+          "művészi"
+        ],
+        [
+          "Szívós, ősi mítoszok",
+          4,
+          2,
+          "hegyi"
+        ],
+        [
+          "Egyszerű, nyitott közösségi élet",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy üres térkép, amelyen most születik meg az új állam."
     },
-    { "id": "varos", "name": "Város", "random": true,
+    {
+      "id": "varos",
+      "name": "Város",
+      "random": true,
       "goal": "Építsd fel az álomvárost!",
-      "slots": ["Negyed", "Közlekedés", "Nevezetesség", "Gazdaság", "Lakosság"],
+      "slots": [
+        "Negyed",
+        "Közlekedés",
+        "Nevezetesség",
+        "Gazdaság",
+        "Lakosság"
+      ],
       "items": [
-        ["Festői óvárosi utcák", 0, 3, "történelmi"], ["Hangulatos belvárosi sikátorok", 0, 2, "történelmi"], ["Fiatalos, zöldellő lakónegyed", 0, 1, "zöld"],
-        ["Gyors metróhálózat", 1, 3, "modern"], ["Retró villamospálya", 1, 2, "történelmi"], ["Kerékpársávokkal bővített utak", 1, 0, "zöld"],
-        ["Világhírű múzeum", 2, 3, "történelmi"], ["Gyönyörű városi park", 2, 2, "zöld"], ["Kedves, kis helyi galéria", 2, 1, "művészi"],
-        ["Nemzetközi tőzsdei központ", 3, 3, "modern"], ["Forgalmas tengeri kikötő", 3, 2, "tengeri"], ["Helyi kézműves piac", 3, 1, ""],
-        ["Pezsgő, fiatal lakosság", 4, 3, "modern"], ["Barátságos nyugdíjas közösség", 4, 2, "zöld"], ["Összetartó, családias közösség", 4, 0, ""]
-      ]
+        [
+          "Festői óvárosi utcák",
+          0,
+          3,
+          "történelmi"
+        ],
+        [
+          "Hangulatos belvárosi sikátorok",
+          0,
+          2,
+          "történelmi"
+        ],
+        [
+          "Fiatalos, zöldellő lakónegyed",
+          0,
+          1,
+          "zöld"
+        ],
+        [
+          "Gyors metróhálózat",
+          1,
+          3,
+          "modern"
+        ],
+        [
+          "Retró villamospálya",
+          1,
+          2,
+          "történelmi"
+        ],
+        [
+          "Kerékpársávokkal bővített utak",
+          1,
+          0,
+          "zöld"
+        ],
+        [
+          "Világhírű múzeum",
+          2,
+          3,
+          "történelmi"
+        ],
+        [
+          "Gyönyörű városi park",
+          2,
+          2,
+          "zöld"
+        ],
+        [
+          "Kedves, kis helyi galéria",
+          2,
+          1,
+          "művészi"
+        ],
+        [
+          "Nemzetközi tőzsdei központ",
+          3,
+          3,
+          "modern"
+        ],
+        [
+          "Forgalmas tengeri kikötő",
+          3,
+          2,
+          "tengeri"
+        ],
+        [
+          "Helyi kézműves piac",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Pezsgő, fiatal lakosság",
+          4,
+          3,
+          "modern"
+        ],
+        [
+          "Barátságos nyugdíjas közösség",
+          4,
+          2,
+          "zöld"
+        ],
+        [
+          "Összetartó, családias közösség",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy kis település, amely most kezd nagyvárossá válni."
     },
-    { "id": "fuvos", "name": "Fúvós zenekar", "random": true,
+    {
+      "id": "fuvos",
+      "name": "Fúvós zenekar",
+      "random": true,
       "goal": "Állíts össze egy díjnyertes fúvós zenekart!",
-      "slots": ["Karnagy", "Repertoár", "Hangszerek", "Fellépési hely", "Közönség"],
+      "slots": [
+        "Karnagy",
+        "Repertoár",
+        "Hangszerek",
+        "Fellépési hely",
+        "Közönség"
+      ],
       "items": [
-        ["Díjnyertes karnagy", 0, 3, "klasszikus"], ["Lelkes, tapasztalt vezető", 0, 2, "ünnepi"], ["Fiatal, ambiciózus karnagy", 0, 1, "modern"],
-        ["Ünnepi indulók és keringők", 1, 2, "ünnepi"], ["Modern filmzenei feldolgozások", 1, 2, "modern"], ["Egyszerű, jól gyakorolható darabok", 1, 0, ""],
-        ["Új rézfúvós készlet", 2, 3, "klasszikus"], ["Hordozható, megbízható kürtök", 2, 2, "menet"], ["Hangolt ütős felszerelés", 2, 1, "menet"],
-        ["Operaház színpada", 3, 3, "klasszikus"], ["Városi díszvonulás", 3, 2, "menet"], ["Hangulatos vidéki kultúrház", 3, 1, ""],
-        ["Ünneplő tömeg", 4, 3, "ünnepi"], ["Lelkes gyerekek a parkban", 4, 2, "menet"], ["Szeretetteljes helyi közönség", 4, 0, ""]
-      ]
+        [
+          "Díjnyertes karnagy",
+          0,
+          3,
+          "klasszikus"
+        ],
+        [
+          "Lelkes, tapasztalt vezető",
+          0,
+          2,
+          "ünnepi"
+        ],
+        [
+          "Fiatal, ambiciózus karnagy",
+          0,
+          1,
+          "modern"
+        ],
+        [
+          "Ünnepi indulók és keringők",
+          1,
+          2,
+          "ünnepi"
+        ],
+        [
+          "Modern filmzenei feldolgozások",
+          1,
+          2,
+          "modern"
+        ],
+        [
+          "Egyszerű, jól gyakorolható darabok",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Új rézfúvós készlet",
+          2,
+          3,
+          "klasszikus"
+        ],
+        [
+          "Hordozható, megbízható kürtök",
+          2,
+          2,
+          "menet"
+        ],
+        [
+          "Hangolt ütős felszerelés",
+          2,
+          1,
+          "menet"
+        ],
+        [
+          "Operaház színpada",
+          3,
+          3,
+          "klasszikus"
+        ],
+        [
+          "Városi díszvonulás",
+          3,
+          2,
+          "menet"
+        ],
+        [
+          "Hangulatos vidéki kultúrház",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Ünneplő tömeg",
+          4,
+          3,
+          "ünnepi"
+        ],
+        [
+          "Lelkes gyerekek a parkban",
+          4,
+          2,
+          "menet"
+        ],
+        [
+          "Szeretetteljes helyi közönség",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy helyi fúvószenekar, amely a városi ünnepre készül."
     },
-    { "id": "banda", "name": "Rockbanda", "random": true,
+    {
+      "id": "banda",
+      "name": "Rockbanda",
+      "random": true,
       "goal": "Építsd fel a következő nagy rockbandát!",
-      "slots": ["Frontember", "Gitáros", "Dobos", "Menedzser", "Lemezkiadó"],
+      "slots": [
+        "Frontember",
+        "Gitáros",
+        "Dobos",
+        "Menedzser",
+        "Lemezkiadó"
+      ],
       "items": [
-        ["Karizmatikus, erős hangú énekes", 0, 3, "rock"], ["Tehetséges dalszövegíró", 0, 2, "underground"], ["Kezdő, de lelkes énekes", 0, 0, ""],
-        ["Legendás riffmester", 1, 3, "rock"], ["Dallamos, slágerbarát gitáros", 1, 2, "pop"], ["Egyszerű, megbízható gitáros", 1, 1, ""],
-        ["Robbanó erejű dobos", 2, 3, "punk"], ["Precíz, metronomikus dobos", 2, 2, "pop"], ["Szenvedélyes, lendületes dobos", 2, 1, ""],
-        ["Tapasztalt, szerződésekben jártas menedzser", 3, 3, "rock"], ["Kreatív, merész menedzser", 3, 2, "underground"], ["Lelkes, fiatal menedzser", 3, 1, "underground"],
-        ["Nagy stúdiós kiadó", 4, 3, "pop"], ["Független, bátor kiadó", 4, 2, "underground"], ["Kicsi, de közvetlen kiadó", 4, 1, "punk"]
-      ]
+        [
+          "Karizmatikus, erős hangú énekes",
+          0,
+          3,
+          "rock"
+        ],
+        [
+          "Tehetséges dalszövegíró",
+          0,
+          2,
+          "underground"
+        ],
+        [
+          "Kezdő, de lelkes énekes",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Legendás riffmester",
+          1,
+          3,
+          "rock"
+        ],
+        [
+          "Dallamos, slágerbarát gitáros",
+          1,
+          2,
+          "pop"
+        ],
+        [
+          "Egyszerű, megbízható gitáros",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Robbanó erejű dobos",
+          2,
+          3,
+          "punk"
+        ],
+        [
+          "Precíz, metronomikus dobos",
+          2,
+          2,
+          "pop"
+        ],
+        [
+          "Szenvedélyes, lendületes dobos",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Tapasztalt, szerződésekben jártas menedzser",
+          3,
+          3,
+          "rock"
+        ],
+        [
+          "Kreatív, merész menedzser",
+          3,
+          2,
+          "underground"
+        ],
+        [
+          "Lelkes, fiatal menedzser",
+          3,
+          1,
+          "underground"
+        ],
+        [
+          "Nagy stúdiós kiadó",
+          4,
+          3,
+          "pop"
+        ],
+        [
+          "Független, bátor kiadó",
+          4,
+          2,
+          "underground"
+        ],
+        [
+          "Kicsi, de közvetlen kiadó",
+          4,
+          1,
+          "punk"
+        ]
+      ],
+      "start": "Egy garázsban összeálló zenekar az első közös próbáján."
     },
-    { "id": "film", "name": "Film", "random": true,
+    {
+      "id": "film",
+      "name": "Film",
+      "random": true,
       "goal": "Forgass egy kasszasikert!",
-      "slots": ["Főszereplő", "Helyszín", "Műfaj", "Csavar", "Rendező"],
+      "slots": [
+        "Főszereplő",
+        "Helyszín",
+        "Műfaj",
+        "Csavar",
+        "Rendező"
+      ],
       "items": [
-        ["Oscar-díjas színész", 0, 3, "dráma"], ["Lendületes stuntember", 0, 2, "akció"], ["Ijesztően karizmatikus színész", 0, 1, "horror"],
-        ["Atmoszférikus elhagyatott kastély", 1, 3, "horror"], ["Festői trópusi sziget", 1, 2, "romantika"], ["Hangulatos kisvárosi kocsma", 1, 1, ""],
-        ["Sci-fi kalandfilm", 2, 3, "fantasy"], ["Romantikus vígjáték", 2, 2, "romantika"], ["Megható dokumentumfilm", 2, 1, "dráma"],
-        ["Az egész csak álom volt", 3, 3, "fantasy"], ["Váratlan ikertestvér-fordulat", 3, 2, "horror"], ["Rejtélyes gyilkos a stábban", 3, 1, "akció"],
-        ["Kultikus horror-rendező", 4, 3, "horror"], ["Ígéretes tévés rendező", 4, 1, "romantika"], ["Lelkes első filmes rendező", 4, 0, ""]
-      ]
+        [
+          "Oscar-díjas színész",
+          0,
+          3,
+          "dráma"
+        ],
+        [
+          "Lendületes stuntember",
+          0,
+          2,
+          "akció"
+        ],
+        [
+          "Ijesztően karizmatikus színész",
+          0,
+          1,
+          "horror"
+        ],
+        [
+          "Atmoszférikus elhagyatott kastély",
+          1,
+          3,
+          "horror"
+        ],
+        [
+          "Festői trópusi sziget",
+          1,
+          2,
+          "romantika"
+        ],
+        [
+          "Hangulatos kisvárosi kocsma",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Sci-fi kalandfilm",
+          2,
+          3,
+          "fantasy"
+        ],
+        [
+          "Romantikus vígjáték",
+          2,
+          2,
+          "romantika"
+        ],
+        [
+          "Megható dokumentumfilm",
+          2,
+          1,
+          "dráma"
+        ],
+        [
+          "Az egész csak álom volt",
+          3,
+          3,
+          "fantasy"
+        ],
+        [
+          "Váratlan ikertestvér-fordulat",
+          3,
+          2,
+          "horror"
+        ],
+        [
+          "Rejtélyes gyilkos a stábban",
+          3,
+          1,
+          "akció"
+        ],
+        [
+          "Kultikus horror-rendező",
+          4,
+          3,
+          "horror"
+        ],
+        [
+          "Ígéretes tévés rendező",
+          4,
+          1,
+          "romantika"
+        ],
+        [
+          "Lelkes első filmes rendező",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy üres forgatókönyv, amelyben még semmi nincs eldöntve."
     },
-    { "id": "jatek", "name": "Játék", "random": true,
+    {
+      "id": "jatek",
+      "name": "Játék",
+      "random": true,
       "goal": "Készíts az év játékát!",
-      "slots": ["Főhős", "Világ", "Mechanika", "Zene", "Ellenfél"],
+      "slots": [
+        "Főhős",
+        "Világ",
+        "Mechanika",
+        "Zene",
+        "Ellenfél"
+      ],
       "items": [
-        ["Legendás kardforgató", 0, 3, "akció"], ["Kitartó, bátor postás", 0, 1, "kaland"], ["Kedves, rendíthetetlen szerelő", 0, 0, ""],
-        ["Nyílt, óriási világ", 1, 3, "kaland"], ["Atmoszférikus lakóházi folyosók", 1, 1, "horror"], ["Zárt, intim kamrakörnyezet", 1, 0, ""],
-        ["Taktikai harc körökben", 2, 3, "stratégia"], ["Pörgős, ügyes ugrálás", 2, 2, "akció"], ["Kényelmes, pihentető kirakó", 2, 0, ""],
-        ["Epikus orkesztrális zene", 3, 3, "kaland"], ["Ütős, pörgős techno", 3, 2, "akció"], ["Hangulatos chill-zene", 3, 1, ""],
-        ["Hatalmas, tűzokádó sárkány", 4, 3, "kaland"], ["Ijesztő zombiraj", 4, 2, "horror"], ["Barátságos, rejtvényt adó őr", 4, 1, ""]
-      ]
+        [
+          "Legendás kardforgató",
+          0,
+          3,
+          "akció"
+        ],
+        [
+          "Kitartó, bátor postás",
+          0,
+          1,
+          "kaland"
+        ],
+        [
+          "Kedves, rendíthetetlen szerelő",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Nyílt, óriási világ",
+          1,
+          3,
+          "kaland"
+        ],
+        [
+          "Atmoszférikus lakóházi folyosók",
+          1,
+          1,
+          "horror"
+        ],
+        [
+          "Zárt, intim kamrakörnyezet",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Taktikai harc körökben",
+          2,
+          3,
+          "stratégia"
+        ],
+        [
+          "Pörgős, ügyes ugrálás",
+          2,
+          2,
+          "akció"
+        ],
+        [
+          "Kényelmes, pihentető kirakó",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Epikus orkesztrális zene",
+          3,
+          3,
+          "kaland"
+        ],
+        [
+          "Ütős, pörgős techno",
+          3,
+          2,
+          "akció"
+        ],
+        [
+          "Hangulatos chill-zene",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Hatalmas, tűzokádó sárkány",
+          4,
+          3,
+          "kaland"
+        ],
+        [
+          "Ijesztő zombiraj",
+          4,
+          2,
+          "horror"
+        ],
+        [
+          "Barátságos, rejtvényt adó őr",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy alapötlet, amelyhez még csak vázlatos prototípus készült."
     },
-    { "id": "szoba", "name": "Szoba", "random": true,
+    {
+      "id": "szoba",
+      "name": "Szoba",
+      "random": true,
       "goal": "Rendezz be egy álomszobát!",
-      "slots": ["Ágy", "Fürdő", "Munkasarok", "Kilátás", "Különlegesség"],
+      "slots": [
+        "Ágy",
+        "Fürdő",
+        "Munkasarok",
+        "Kilátás",
+        "Különlegesség"
+      ],
       "items": [
-        ["Királyi baldachinos ágy", 0, 3, "luxus"], ["Kényelmes, puha rugós ágy", 0, 1, ""], ["Kényelmes kanapé a sarokban", 0, 0, ""],
-        ["Márvány jacuzzi", 1, 3, "luxus"], ["Modern zuhanykabin", 1, 2, "modern"], ["Kicsi, de praktikus mosdó", 1, 0, ""],
-        ["Nagy íróasztal több monitorral", 2, 3, "modern"], ["Gondosan rendezett könyvespolc", 2, 2, "titkos"], ["Praktikus, szabályozható asztal", 2, 1, ""],
-        ["Tengerre néző erkély", 3, 3, "természet"], ["Erdei panoráma az ablakból", 3, 2, "természet"], ["Csendes udvarra néző ablak", 3, 0, ""],
-        ["Rejtett titkos ajtó", 4, 3, "titkos"], ["Hűvös légkondicionálás", 4, 2, "modern"], ["Melegítő kandalló", 4, 1, ""]
-      ]
+        [
+          "Királyi baldachinos ágy",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Kényelmes, puha rugós ágy",
+          0,
+          1,
+          ""
+        ],
+        [
+          "Kényelmes kanapé a sarokban",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Márvány jacuzzi",
+          1,
+          3,
+          "luxus"
+        ],
+        [
+          "Modern zuhanykabin",
+          1,
+          2,
+          "modern"
+        ],
+        [
+          "Kicsi, de praktikus mosdó",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Nagy íróasztal több monitorral",
+          2,
+          3,
+          "modern"
+        ],
+        [
+          "Gondosan rendezett könyvespolc",
+          2,
+          2,
+          "titkos"
+        ],
+        [
+          "Praktikus, szabályozható asztal",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Tengerre néző erkély",
+          3,
+          3,
+          "természet"
+        ],
+        [
+          "Erdei panoráma az ablakból",
+          3,
+          2,
+          "természet"
+        ],
+        [
+          "Csendes udvarra néző ablak",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Rejtett titkos ajtó",
+          4,
+          3,
+          "titkos"
+        ],
+        [
+          "Hűvös légkondicionálás",
+          4,
+          2,
+          "modern"
+        ],
+        [
+          "Melegítő kandalló",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy üres, fehér falú szoba, bútorok nélkül."
     },
-    { "id": "hatsokert", "name": "Hátsókert", "random": true,
+    {
+      "id": "hatsokert",
+      "name": "Hátsókert",
+      "random": true,
       "goal": "Alakíts ki egy irigyelt hátsókertet!",
-      "slots": ["Víz", "Sütés", "Növények", "Játszótér", "Védelem"],
+      "slots": [
+        "Víz",
+        "Sütés",
+        "Növények",
+        "Játszótér",
+        "Védelem"
+      ],
       "items": [
-        ["Medence napozóággyal", 0, 3, "luxus"], ["Lakkozott tóparti stég", 0, 2, "természet"], ["Kis kerti csobogó", 0, 0, ""],
-        ["Profi nagy grillsütő", 1, 3, "családi"], ["Hangulatos, szabadtéri tűzhely", 1, 2, "családi"], ["Egyszerű, hordozható bográcsok", 1, 1, ""],
-        ["Gyümölcsfákkal teli kert", 2, 3, "természet"], ["Virágos ágyások", 2, 2, "természet"], ["Gondozott zöldségágy", 2, 1, ""],
-        ["Trambulin és csúszda", 3, 3, "családi"], ["Hinta a fán", 3, 2, "családi"], ["Színes, kedves kerti törpék", 3, 1, ""],
-        ["Magas kőkerítés kamerával", 4, 3, "biztonság"], ["Hűséges, képzett őrkutya", 4, 2, "biztonság"], ["Egyszerű kerti kapu", 4, 0, ""]
-      ]
+        [
+          "Medence napozóággyal",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Lakkozott tóparti stég",
+          0,
+          2,
+          "természet"
+        ],
+        [
+          "Kis kerti csobogó",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Profi nagy grillsütő",
+          1,
+          3,
+          "családi"
+        ],
+        [
+          "Hangulatos, szabadtéri tűzhely",
+          1,
+          2,
+          "családi"
+        ],
+        [
+          "Egyszerű, hordozható bográcsok",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Gyümölcsfákkal teli kert",
+          2,
+          3,
+          "természet"
+        ],
+        [
+          "Virágos ágyások",
+          2,
+          2,
+          "természet"
+        ],
+        [
+          "Gondozott zöldségágy",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Trambulin és csúszda",
+          3,
+          3,
+          "családi"
+        ],
+        [
+          "Hinta a fán",
+          3,
+          2,
+          "családi"
+        ],
+        [
+          "Színes, kedves kerti törpék",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Magas kőkerítés kamerával",
+          4,
+          3,
+          "biztonság"
+        ],
+        [
+          "Hűséges, képzett őrkutya",
+          4,
+          2,
+          "biztonság"
+        ],
+        [
+          "Egyszerű kerti kapu",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy családi ház hátsó udvara, füves területtel."
     },
-    { "id": "haz", "name": "Ház", "random": true,
+    {
+      "id": "haz",
+      "name": "Ház",
+      "random": true,
       "goal": "Építsd meg a legirigyeltebb házat!",
-      "slots": ["Hely", "Stílus", "Méret", "Szomszédság", "Különlegesség"],
+      "slots": [
+        "Hely",
+        "Stílus",
+        "Méret",
+        "Szomszédság",
+        "Különlegesség"
+      ],
       "items": [
-        ["Villa a tengerparton", 0, 3, "luxus"], ["Hegyi faház kilátással", 0, 2, "vidéki"], ["Nyugodt zöldövezeti telek", 0, 1, ""],
-        ["Art deco palota", 1, 3, "történelmi"], ["Minimál üvegház", 1, 2, "modern"], ["Hangulatos vidéki vályogház", 1, 1, "vidéki"],
-        ["Tízszobás kastély", 2, 3, "luxus"], ["Kényelmes kétszobás lakás", 2, 2, ""], ["Tágas garzon, sok fénnyel", 2, 0, ""],
-        ["Csendes, barátságos falu", 3, 2, "vidéki"], ["Pezsgő, élettel teli belváros", 3, 2, "modern"], ["Vidám, pezsgő éjszakai negyed", 3, 1, ""],
-        ["Saját mozi", 4, 3, "luxus"], ["Fa tetejű, kényelmes fészer", 4, 1, "vidéki"], ["Felújított, romantikus pince", 4, 2, ""]
-      ]
+        [
+          "Villa a tengerparton",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Hegyi faház kilátással",
+          0,
+          2,
+          "vidéki"
+        ],
+        [
+          "Nyugodt zöldövezeti telek",
+          0,
+          1,
+          ""
+        ],
+        [
+          "Art deco palota",
+          1,
+          3,
+          "történelmi"
+        ],
+        [
+          "Minimál üvegház",
+          1,
+          2,
+          "modern"
+        ],
+        [
+          "Hangulatos vidéki vályogház",
+          1,
+          1,
+          "vidéki"
+        ],
+        [
+          "Tízszobás kastély",
+          2,
+          3,
+          "luxus"
+        ],
+        [
+          "Kényelmes kétszobás lakás",
+          2,
+          2,
+          ""
+        ],
+        [
+          "Tágas garzon, sok fénnyel",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Csendes, barátságos falu",
+          3,
+          2,
+          "vidéki"
+        ],
+        [
+          "Pezsgő, élettel teli belváros",
+          3,
+          2,
+          "modern"
+        ],
+        [
+          "Vidám, pezsgő éjszakai negyed",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Saját mozi",
+          4,
+          3,
+          "luxus"
+        ],
+        [
+          "Fa tetejű, kényelmes fészer",
+          4,
+          1,
+          "vidéki"
+        ],
+        [
+          "Felújított, romantikus pince",
+          4,
+          2,
+          ""
+        ]
+      ],
+      "start": "Egy üres telek, amelyre még nem épült semmi."
     },
-    { "id": "magansziget", "name": "Magán sziget", "random": true,
+    {
+      "id": "magansziget",
+      "name": "Magán sziget",
+      "random": true,
       "goal": "Alakíts ki egy lakható paradicsomot!",
-      "slots": ["Éghajlat", "Közlekedés", "Infrastruktúra", "Védelem", "Növényzet"],
+      "slots": [
+        "Éghajlat",
+        "Közlekedés",
+        "Infrastruktúra",
+        "Védelem",
+        "Növényzet"
+      ],
       "items": [
-        ["Trópusi napsütés", 0, 3, "tengeri"], ["Mérsékelt tengeri szél", 0, 2, "tengeri"], ["Izgalmas, viharos klíma", 0, 1, "vadon"],
-        ["Saját repülőtér", 1, 3, "luxus"], ["Motorcsónak-flotta", 1, 2, "tengeri"], ["Kényelmes gumicsónak", 1, 0, ""],
-        ["Wellness-központ", 2, 3, "luxus"], ["Hangulatos kis falu kocsmával", 2, 1, "vadon"], ["Modern víztorony", 2, 2, ""],
-        ["Magán őrség és radar", 3, 3, "biztonság"], ["Elektromos kerítés", 3, 2, "biztonság"], ["Egyszerű, megbízható zár", 3, 0, ""],
-        ["Esőerdő papagájokkal", 4, 3, "vadon"], ["Pálmaliget", 4, 2, "tengeri"], ["Látványos sziklaszirtek", 4, 1, ""]
-      ]
+        [
+          "Trópusi napsütés",
+          0,
+          3,
+          "tengeri"
+        ],
+        [
+          "Mérsékelt tengeri szél",
+          0,
+          2,
+          "tengeri"
+        ],
+        [
+          "Izgalmas, viharos klíma",
+          0,
+          1,
+          "vadon"
+        ],
+        [
+          "Saját repülőtér",
+          1,
+          3,
+          "luxus"
+        ],
+        [
+          "Motorcsónak-flotta",
+          1,
+          2,
+          "tengeri"
+        ],
+        [
+          "Kényelmes gumicsónak",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Wellness-központ",
+          2,
+          3,
+          "luxus"
+        ],
+        [
+          "Hangulatos kis falu kocsmával",
+          2,
+          1,
+          "vadon"
+        ],
+        [
+          "Modern víztorony",
+          2,
+          2,
+          ""
+        ],
+        [
+          "Magán őrség és radar",
+          3,
+          3,
+          "biztonság"
+        ],
+        [
+          "Elektromos kerítés",
+          3,
+          2,
+          "biztonság"
+        ],
+        [
+          "Egyszerű, megbízható zár",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Esőerdő papagájokkal",
+          4,
+          3,
+          "vadon"
+        ],
+        [
+          "Pálmaliget",
+          4,
+          2,
+          "tengeri"
+        ],
+        [
+          "Látványos sziklaszirtek",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy lakatlan sziget a tengeren, csak víz és föld van rajta."
     },
-    { "id": "maganbirtok", "name": "Magán birtok", "random": true,
+    {
+      "id": "maganbirtok",
+      "name": "Magán birtok",
+      "random": true,
       "goal": "Működtess egy virágzó birtokot!",
-      "slots": ["Föld", "Termelés", "Épületek", "Állatok", "Gépek"],
+      "slots": [
+        "Föld",
+        "Termelés",
+        "Épületek",
+        "Állatok",
+        "Gépek"
+      ],
       "items": [
-        ["Termékeny fekete föld", 0, 3, "termékeny"], ["Dombos, zöld legelő", 0, 2, "vidéki"], ["Szilárd, kövekkel tarkított talaj", 0, 1, ""],
-        ["Szőlőbirtok borpincével", 1, 3, "luxus"], ["Termékeny gabonaföldek", 1, 2, "termékeny"], ["Stabil, kiszámítható terményhozam", 1, 1, ""],
-        ["Kastélypark", 2, 3, "luxus"], ["Fehér tanyaház", 2, 2, "vidéki"], ["Felújításra váró istálló", 2, 1, ""],
-        ["Versenylovak lovardában", 3, 3, "luxus"], ["Tanya tyúkokkal", 3, 1, "vidéki"], ["Barátságos kecskék", 3, 0, "vidéki"],
-        ["Új traktorok", 4, 3, "gazdag"], ["Modern kombájn", 4, 2, "termékeny"], ["Megbízható, régi kultivátor", 4, 1, ""]
-      ]
+        [
+          "Termékeny fekete föld",
+          0,
+          3,
+          "termékeny"
+        ],
+        [
+          "Dombos, zöld legelő",
+          0,
+          2,
+          "vidéki"
+        ],
+        [
+          "Szilárd, kövekkel tarkított talaj",
+          0,
+          1,
+          ""
+        ],
+        [
+          "Szőlőbirtok borpincével",
+          1,
+          3,
+          "luxus"
+        ],
+        [
+          "Termékeny gabonaföldek",
+          1,
+          2,
+          "termékeny"
+        ],
+        [
+          "Stabil, kiszámítható terményhozam",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Kastélypark",
+          2,
+          3,
+          "luxus"
+        ],
+        [
+          "Fehér tanyaház",
+          2,
+          2,
+          "vidéki"
+        ],
+        [
+          "Felújításra váró istálló",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Versenylovak lovardában",
+          3,
+          3,
+          "luxus"
+        ],
+        [
+          "Tanya tyúkokkal",
+          3,
+          1,
+          "vidéki"
+        ],
+        [
+          "Barátságos kecskék",
+          3,
+          0,
+          "vidéki"
+        ],
+        [
+          "Új traktorok",
+          4,
+          3,
+          "gazdag"
+        ],
+        [
+          "Modern kombájn",
+          4,
+          2,
+          "termékeny"
+        ],
+        [
+          "Megbízható, régi kultivátor",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy nagy kiterjedésű, gazdátlan vidéki földterület."
     },
-    { "id": "haziallat", "name": "Háziállat", "random": true,
+    {
+      "id": "haziallat",
+      "name": "Háziállat",
+      "random": true,
       "goal": "Gyűjts össze egy csodálatos állatkollekciót!",
-      "slots": ["Nagy kutya", "Macska", "Madár", "Kisemlős", "Különleges állat"],
+      "slots": [
+        "Nagy kutya",
+        "Macska",
+        "Madár",
+        "Kisemlős",
+        "Különleges állat"
+      ],
       "items": [
-        ["Golden retriever kölyök", 0, 3, "családi"], ["Vidám dalmata", 0, 2, "vicces"], ["Bátor, őrző pitbull", 0, 0, "veszélyes"],
-        ["Perzsa macska", 1, 3, "családi"], ["Bolyhos, játékos kandúr", 1, 2, "vicces"], ["Vad, szabad erdei macska", 1, 1, "veszélyes"],
-        ["Papagáj, ami beszél", 2, 3, "vicces"], ["Bájos, énekes pinty", 2, 2, "családi"], ["Hangos, őrző liba", 2, 0, "veszélyes"],
-        ["Bársonyos nyuszi", 3, 2, "családi"], ["Cuki sün", 3, 2, "egzotikus"], ["Aranyos hörcsög", 3, 1, "családi"],
-        ["Póni gyerekeknek", 4, 2, "vicces"], ["Lajhár, ami nyugodtan szunnyad", 4, 1, "egzotikus"], ["Szelíd nagy gyík a kertben", 4, 0, "egzotikus"]
-      ]
+        [
+          "Golden retriever kölyök",
+          0,
+          3,
+          "családi"
+        ],
+        [
+          "Vidám dalmata",
+          0,
+          2,
+          "vicces"
+        ],
+        [
+          "Bátor, őrző pitbull",
+          0,
+          0,
+          "veszélyes"
+        ],
+        [
+          "Perzsa macska",
+          1,
+          3,
+          "családi"
+        ],
+        [
+          "Bolyhos, játékos kandúr",
+          1,
+          2,
+          "vicces"
+        ],
+        [
+          "Vad, szabad erdei macska",
+          1,
+          1,
+          "veszélyes"
+        ],
+        [
+          "Papagáj, ami beszél",
+          2,
+          3,
+          "vicces"
+        ],
+        [
+          "Bájos, énekes pinty",
+          2,
+          2,
+          "családi"
+        ],
+        [
+          "Hangos, őrző liba",
+          2,
+          0,
+          "veszélyes"
+        ],
+        [
+          "Bársonyos nyuszi",
+          3,
+          2,
+          "családi"
+        ],
+        [
+          "Cuki sün",
+          3,
+          2,
+          "egzotikus"
+        ],
+        [
+          "Aranyos hörcsög",
+          3,
+          1,
+          "családi"
+        ],
+        [
+          "Póni gyerekeknek",
+          4,
+          2,
+          "vicces"
+        ],
+        [
+          "Lajhár, ami nyugodtan szunnyad",
+          4,
+          1,
+          "egzotikus"
+        ],
+        [
+          "Szelíd nagy gyík a kertben",
+          4,
+          0,
+          "egzotikus"
+        ]
+      ],
+      "start": "Egy nyugodt, kertes ház, ahol még nincs állat."
     },
-    { "id": "etterem", "name": "Étterem", "random": true,
+    {
+      "id": "etterem",
+      "name": "Étterem",
+      "random": true,
       "goal": "Nyiss a város legjobb éttermét!",
-      "slots": ["Konyha", "Séf", "Hely", "Kiszolgálás", "Ital"],
+      "slots": [
+        "Konyha",
+        "Séf",
+        "Hely",
+        "Kiszolgálás",
+        "Ital"
+      ],
       "items": [
-        ["Michelin-csillagos konyha", 0, 3, "fine"], ["Friss sushi-pult", 0, 2, "tengeri"], ["Gyors, olcsó menüsor", 0, 1, "olcsó"],
-        ["Tévében ismert séf", 1, 3, "fine"], ["Fiatal, lelkes szakács", 1, 2, "modern"], ["Családi receptekkel dolgozó szakács", 1, 1, "olcsó"],
-        ["Tengerparti terasz", 2, 3, "tengeri"], ["Modern belvárosi bisztró", 2, 2, "modern"], ["Hangulatos, boltíves pince", 2, 1, ""],
-        ["Hibátlan, udvarias pincérek", 3, 3, "fine"], ["Gyors önkiszolgáló pult", 3, 1, "olcsó"], ["Lelkes, fiatal felszolgálók", 3, 0, ""],
-        ["Ritka borgyűjtemény", 4, 3, "fine"], ["Kreatív koktélbár", 4, 2, "modern"], ["Frissítő házi limonádé", 4, 1, "olcsó"]
-      ]
+        [
+          "Michelin-csillagos konyha",
+          0,
+          3,
+          "fine"
+        ],
+        [
+          "Friss sushi-pult",
+          0,
+          2,
+          "tengeri"
+        ],
+        [
+          "Gyors, olcsó menüsor",
+          0,
+          1,
+          "olcsó"
+        ],
+        [
+          "Tévében ismert séf",
+          1,
+          3,
+          "fine"
+        ],
+        [
+          "Fiatal, lelkes szakács",
+          1,
+          2,
+          "modern"
+        ],
+        [
+          "Családi receptekkel dolgozó szakács",
+          1,
+          1,
+          "olcsó"
+        ],
+        [
+          "Tengerparti terasz",
+          2,
+          3,
+          "tengeri"
+        ],
+        [
+          "Modern belvárosi bisztró",
+          2,
+          2,
+          "modern"
+        ],
+        [
+          "Hangulatos, boltíves pince",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Hibátlan, udvarias pincérek",
+          3,
+          3,
+          "fine"
+        ],
+        [
+          "Gyors önkiszolgáló pult",
+          3,
+          1,
+          "olcsó"
+        ],
+        [
+          "Lelkes, fiatal felszolgálók",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Ritka borgyűjtemény",
+          4,
+          3,
+          "fine"
+        ],
+        [
+          "Kreatív koktélbár",
+          4,
+          2,
+          "modern"
+        ],
+        [
+          "Frissítő házi limonádé",
+          4,
+          1,
+          "olcsó"
+        ]
+      ],
+      "start": "Egy üres bérelt helyiség, csupasz konyhával."
     },
-    { "id": "auto", "name": "Autó", "random": true,
+    {
+      "id": "auto",
+      "name": "Autó",
+      "random": true,
       "goal": "Építsd meg a tökéletes autót!",
-      "slots": ["Típus", "Motor", "Karosszéria", "Futómű", "Extra"],
+      "slots": [
+        "Típus",
+        "Motor",
+        "Karosszéria",
+        "Futómű",
+        "Extra"
+      ],
       "items": [
-        ["Ferrari", 0, 3, "sport"], ["Megbízható terepjáró", 0, 2, "terep"], ["Praktikus, olcsó városi autó", 0, 1, "olcsó"],
-        ["V12-es motor", 1, 3, "sport"], ["Csendes villanymotor", 1, 2, "olcsó"], ["Kényelmes kismotor", 1, 0, ""],
-        ["Kabrió bőr üléssel", 2, 3, "luxus"], ["Praktikus kombi", 2, 2, "olcsó"], ["Ütött, de szilárd karosszéria", 2, 0, ""],
-        ["Szupergyors futómű", 3, 3, "sport"], ["Terepre tervezett futómű", 3, 2, "terep"], ["Kényelmes, puha rugózás", 3, 1, ""],
-        ["Pezsgőhűtő a csomagtartóban", 4, 3, "luxus"], ["Kiváló minőségű hangrendszer", 4, 1, ""], ["Hasznos pótkerék", 4, 0, ""]
-      ]
+        [
+          "Ferrari",
+          0,
+          3,
+          "sport"
+        ],
+        [
+          "Megbízható terepjáró",
+          0,
+          2,
+          "terep"
+        ],
+        [
+          "Praktikus, olcsó városi autó",
+          0,
+          1,
+          "olcsó"
+        ],
+        [
+          "V12-es motor",
+          1,
+          3,
+          "sport"
+        ],
+        [
+          "Csendes villanymotor",
+          1,
+          2,
+          "olcsó"
+        ],
+        [
+          "Kényelmes kismotor",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Kabrió bőr üléssel",
+          2,
+          3,
+          "luxus"
+        ],
+        [
+          "Praktikus kombi",
+          2,
+          2,
+          "olcsó"
+        ],
+        [
+          "Ütött, de szilárd karosszéria",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Szupergyors futómű",
+          3,
+          3,
+          "sport"
+        ],
+        [
+          "Terepre tervezett futómű",
+          3,
+          2,
+          "terep"
+        ],
+        [
+          "Kényelmes, puha rugózás",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Pezsgőhűtő a csomagtartóban",
+          4,
+          3,
+          "luxus"
+        ],
+        [
+          "Kiváló minőségű hangrendszer",
+          4,
+          1,
+          ""
+        ],
+        [
+          "Hasznos pótkerék",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy alváz és egy üres motortér a műhelyben."
     },
-    { "id": "hajo", "name": "Hajó", "random": true,
+    {
+      "id": "hajo",
+      "name": "Hajó",
+      "random": true,
       "goal": "Készíts el a legjobb hajót!",
-      "slots": ["Típus", "Hajótest", "Motor", "Kabin", "Felszerelés"],
+      "slots": [
+        "Típus",
+        "Hajótest",
+        "Motor",
+        "Kabin",
+        "Felszerelés"
+      ],
       "items": [
-        ["Luxusjacht", 0, 3, "luxus"], ["Vitorlás", 0, 2, "vitorla"], ["Kényelmes, kis csónak", 0, 0, ""],
-        ["Tölgyfa hajótest", 1, 3, "vitorla"], ["Könnyű alumíniumváz", 1, 2, "gyors"], ["Egyszerű, tartós műanyagtest", 1, 1, ""],
-        ["Dupla turbómotor", 2, 3, "gyors"], ["Csendes dízelmotor", 2, 2, "luxus"], ["Megbízható evezős rendszer", 2, 0, ""],
-        ["Márványos kabinok", 3, 3, "luxus"], ["Hálófülke a fedélzeten", 3, 2, "kaland"], ["Praktikus, tágas raktér", 3, 1, ""],
-        ["Kalózkincs-keresőműszer", 4, 3, "kaland"], ["Horgászfelszerelés", 4, 2, "vitorla"], ["Biztonságos mentőmellények", 4, 1, ""]
-      ]
+        [
+          "Luxusjacht",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Vitorlás",
+          0,
+          2,
+          "vitorla"
+        ],
+        [
+          "Kényelmes, kis csónak",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Tölgyfa hajótest",
+          1,
+          3,
+          "vitorla"
+        ],
+        [
+          "Könnyű alumíniumváz",
+          1,
+          2,
+          "gyors"
+        ],
+        [
+          "Egyszerű, tartós műanyagtest",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Dupla turbómotor",
+          2,
+          3,
+          "gyors"
+        ],
+        [
+          "Csendes dízelmotor",
+          2,
+          2,
+          "luxus"
+        ],
+        [
+          "Megbízható evezős rendszer",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Márványos kabinok",
+          3,
+          3,
+          "luxus"
+        ],
+        [
+          "Hálófülke a fedélzeten",
+          3,
+          2,
+          "kaland"
+        ],
+        [
+          "Praktikus, tágas raktér",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Kalózkincs-keresőműszer",
+          4,
+          3,
+          "kaland"
+        ],
+        [
+          "Horgászfelszerelés",
+          4,
+          2,
+          "vitorla"
+        ],
+        [
+          "Biztonságos mentőmellények",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy kikötőben álló, még befejezetlen hajótest."
     },
-    { "id": "urhajo", "name": "Űrhajó", "random": true,
+    {
+      "id": "urhajo",
+      "name": "Űrhajó",
+      "random": true,
       "goal": "Építs egy űrhajót, ami eljut a csillagokig!",
-      "slots": ["Típus", "Hajtómű", "Fegyverzet", "Személyzet", "Rendeltetés"],
+      "slots": [
+        "Típus",
+        "Hajtómű",
+        "Fegyverzet",
+        "Személyzet",
+        "Rendeltetés"
+      ],
       "items": [
-        ["Holdra szálló űrkomp", 0, 3, "tudomány"], ["Csillagközi vontató", 0, 2, "kaland"], ["Megbízható felderítő szonda", 0, 1, ""],
-        ["Fúziós hajtómű", 1, 3, "gyors"], ["Ionhajtás", 1, 2, "tudomány"], ["Kiegyensúlyozott tartalék hajtómű", 1, 0, ""],
-        ["Lézerágyú", 2, 3, "harc"], ["Torpedók", 2, 2, "harc"], ["Védőpajzsos burkolat", 2, 1, ""],
-        ["Tapasztalt űrhajós", 3, 3, "tudomány"], ["Kalandvágyó pilóta", 3, 2, "kaland"], ["Lelkes, tanuló űrhajós", 3, 0, ""],
-        ["Marsi kutatás", 4, 3, "tudomány"], ["Űrturizmus", 4, 2, "kaland"], ["Űrszemét-gyűjtés", 4, 1, ""]
-      ]
+        [
+          "Holdra szálló űrkomp",
+          0,
+          3,
+          "tudomány"
+        ],
+        [
+          "Csillagközi vontató",
+          0,
+          2,
+          "kaland"
+        ],
+        [
+          "Megbízható felderítő szonda",
+          0,
+          1,
+          ""
+        ],
+        [
+          "Fúziós hajtómű",
+          1,
+          3,
+          "gyors"
+        ],
+        [
+          "Ionhajtás",
+          1,
+          2,
+          "tudomány"
+        ],
+        [
+          "Kiegyensúlyozott tartalék hajtómű",
+          1,
+          0,
+          ""
+        ],
+        [
+          "Lézerágyú",
+          2,
+          3,
+          "harc"
+        ],
+        [
+          "Torpedók",
+          2,
+          2,
+          "harc"
+        ],
+        [
+          "Védőpajzsos burkolat",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Tapasztalt űrhajós",
+          3,
+          3,
+          "tudomány"
+        ],
+        [
+          "Kalandvágyó pilóta",
+          3,
+          2,
+          "kaland"
+        ],
+        [
+          "Lelkes, tanuló űrhajós",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Marsi kutatás",
+          4,
+          3,
+          "tudomány"
+        ],
+        [
+          "Űrturizmus",
+          4,
+          2,
+          "kaland"
+        ],
+        [
+          "Űrszemét-gyűjtés",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy űrdokk, ahol egy üres vázat kell felszerelni."
     },
-    { "id": "kocsma", "name": "Kocsma", "random": true,
+    {
+      "id": "kocsma",
+      "name": "Kocsma",
+      "random": true,
       "goal": "Üsd fel a város legjobb kocsmáját!",
-      "slots": ["Hely", "Ital", "Zene", "Vendégek", "Pultos"],
+      "slots": [
+        "Hely",
+        "Ital",
+        "Zene",
+        "Vendégek",
+        "Pultos"
+      ],
       "items": [
-        ["Hangulatos, régi söröző", 0, 2, "hangulatos"], ["Tengerparti koktélbár", 0, 3, "luxus"], ["Barátságos, kis helyi kuckó", 0, 0, ""],
-        ["Csapolt kézműves sör", 1, 3, "hangulatos"], ["Megbízható, jó árú sör", 1, 1, "olcsó"], ["Házi pálinka-kóstoló", 1, 2, ""],
-        ["Élő rockzenekar", 2, 3, "zajos"], ["Karaoke-est", 2, 2, "hangulatos"], ["Lágy, kellemes zongorazene", 2, 0, ""],
-        ["Törzsvendégek", 3, 3, "hangulatos"], ["Lelkes turisták", 3, 1, "olcsó"], ["Pezsgő, vidám társaság", 3, 2, "zajos"],
-        ["Történetmesélő pultos", 4, 3, "hangulatos"], ["Gyors kezű csapos", 4, 2, "zajos"], ["Udvarias, figyelmes pultos", 4, 1, "olcsó"]
-      ]
+        [
+          "Hangulatos, régi söröző",
+          0,
+          2,
+          "hangulatos"
+        ],
+        [
+          "Tengerparti koktélbár",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Barátságos, kis helyi kuckó",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Csapolt kézműves sör",
+          1,
+          3,
+          "hangulatos"
+        ],
+        [
+          "Megbízható, jó árú sör",
+          1,
+          1,
+          "olcsó"
+        ],
+        [
+          "Házi pálinka-kóstoló",
+          1,
+          2,
+          ""
+        ],
+        [
+          "Élő rockzenekar",
+          2,
+          3,
+          "zajos"
+        ],
+        [
+          "Karaoke-est",
+          2,
+          2,
+          "hangulatos"
+        ],
+        [
+          "Lágy, kellemes zongorazene",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Törzsvendégek",
+          3,
+          3,
+          "hangulatos"
+        ],
+        [
+          "Lelkes turisták",
+          3,
+          1,
+          "olcsó"
+        ],
+        [
+          "Pezsgő, vidám társaság",
+          3,
+          2,
+          "zajos"
+        ],
+        [
+          "Történetmesélő pultos",
+          4,
+          3,
+          "hangulatos"
+        ],
+        [
+          "Gyors kezű csapos",
+          4,
+          2,
+          "zajos"
+        ],
+        [
+          "Udvarias, figyelmes pultos",
+          4,
+          1,
+          "olcsó"
+        ]
+      ],
+      "start": "Egy régi, üres épület, ahol kocsmát lehet nyitni."
     },
-    { "id": "erdeikunyhó", "name": "Erdei kunyhó", "random": true,
+    {
+      "id": "erdeikunyhó",
+      "name": "Erdei kunyhó",
+      "random": true,
       "goal": "Rejts el egy menedéket az erdőben!",
-      "slots": ["Helyszín", "Fűtés", "Tető", "Kilátás", "Különlegesség"],
+      "slots": [
+        "Helyszín",
+        "Fűtés",
+        "Tető",
+        "Kilátás",
+        "Különlegesség"
+      ],
       "items": [
-        ["Tóparti stég", 0, 3, "nyugalom"], ["Tisztás a fák között", 0, 2, "vadon"], ["Vadregényes erdei ösvény mentén", 0, 1, "veszély"],
-        ["Kandalló", 1, 3, "nyugalom"], ["Kályha", 1, 2, "vadon"], ["Takaros, kis tűzhely", 1, 1, ""],
-        ["Zsindelytető", 2, 3, "nyugalom"], ["Nádfedél", 2, 2, "vadon"], ["Egyszerű, tartós fedél", 2, 1, ""],
-        ["Csillagos égbolt", 3, 3, "nyugalom"], ["Vízesés a közelben", 3, 2, "vadon"], ["Szép, sűrű erdei panoráma", 3, 1, ""],
-        ["Lombházi emelet", 4, 3, "luxus"], ["Kézzel faragott bútorok", 4, 2, "vadon"], ["Hintaágy a verandán", 4, 1, "nyugalom"]
-      ]
+        [
+          "Tóparti stég",
+          0,
+          3,
+          "nyugalom"
+        ],
+        [
+          "Tisztás a fák között",
+          0,
+          2,
+          "vadon"
+        ],
+        [
+          "Vadregényes erdei ösvény mentén",
+          0,
+          1,
+          "veszély"
+        ],
+        [
+          "Kandalló",
+          1,
+          3,
+          "nyugalom"
+        ],
+        [
+          "Kályha",
+          1,
+          2,
+          "vadon"
+        ],
+        [
+          "Takaros, kis tűzhely",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Zsindelytető",
+          2,
+          3,
+          "nyugalom"
+        ],
+        [
+          "Nádfedél",
+          2,
+          2,
+          "vadon"
+        ],
+        [
+          "Egyszerű, tartós fedél",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Csillagos égbolt",
+          3,
+          3,
+          "nyugalom"
+        ],
+        [
+          "Vízesés a közelben",
+          3,
+          2,
+          "vadon"
+        ],
+        [
+          "Szép, sűrű erdei panoráma",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Lombházi emelet",
+          4,
+          3,
+          "luxus"
+        ],
+        [
+          "Kézzel faragott bútorok",
+          4,
+          2,
+          "vadon"
+        ],
+        [
+          "Hintaágy a verandán",
+          4,
+          1,
+          "nyugalom"
+        ]
+      ],
+      "start": "Egy elhagyott, félig romos vadászkunyhó az erdő szélén."
     },
-    { "id": "ekszer", "name": "Ékszer", "random": true,
+    {
+      "id": "ekszer",
+      "name": "Ékszer",
+      "random": true,
       "goal": "Alkoss egy kollekciót, ami elkápráztat!",
-      "slots": ["Drágakő", "Fém", "Forma", "Kiegészítő", "Díszdoboz"],
+      "slots": [
+        "Drágakő",
+        "Fém",
+        "Forma",
+        "Kiegészítő",
+        "Díszdoboz"
+      ],
       "items": [
-        ["Gyémánt", 0, 3, "luxus"], ["Zafír", 0, 2, "klasszikus"], ["Színes üveggyöngy", 0, 0, ""],
-        ["Platina", 1, 3, "luxus"], ["Ezüst", 1, 2, "klasszikus"], ["Szépen csiszolt ónötvözet", 1, 1, ""],
-        ["Antik medál", 2, 3, "antik"], ["Modern gyűrű", 2, 2, "modern"], ["Vidám, színes karkötő", 2, 1, ""],
-        ["Csillogó lánc", 3, 2, "klasszikus"], ["Fülbevaló-szett", 3, 2, "modern"], ["Egyszerű, elegáns kulcstartó", 3, 0, ""],
-        ["Bársonyos díszdoboz zárral", 4, 3, "luxus"], ["Ajándékcsomagolt doboz", 4, 1, ""], ["Egyszerű, díszes papírdoboz", 4, 0, ""]
-      ]
+        [
+          "Gyémánt",
+          0,
+          3,
+          "luxus"
+        ],
+        [
+          "Zafír",
+          0,
+          2,
+          "klasszikus"
+        ],
+        [
+          "Színes üveggyöngy",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Platina",
+          1,
+          3,
+          "luxus"
+        ],
+        [
+          "Ezüst",
+          1,
+          2,
+          "klasszikus"
+        ],
+        [
+          "Szépen csiszolt ónötvözet",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Antik medál",
+          2,
+          3,
+          "antik"
+        ],
+        [
+          "Modern gyűrű",
+          2,
+          2,
+          "modern"
+        ],
+        [
+          "Vidám, színes karkötő",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Csillogó lánc",
+          3,
+          2,
+          "klasszikus"
+        ],
+        [
+          "Fülbevaló-szett",
+          3,
+          2,
+          "modern"
+        ],
+        [
+          "Egyszerű, elegáns kulcstartó",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Bársonyos díszdoboz zárral",
+          4,
+          3,
+          "luxus"
+        ],
+        [
+          "Ajándékcsomagolt doboz",
+          4,
+          1,
+          ""
+        ],
+        [
+          "Egyszerű, díszes papírdoboz",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy üres ékszerész-műhely, nyers anyagokkal."
     },
-    { "id": "szupererő", "name": "Szupererő", "random": true,
+    {
+      "id": "szupererő",
+      "name": "Szupererő",
+      "random": true,
       "goal": "Fejlessz ki a világ legerősebb képességét!",
-      "slots": ["Fő képesség", "Hatótáv", "Időtartam", "Mellékhatás", "Hős"],
+      "slots": [
+        "Fő képesség",
+        "Hatótáv",
+        "Időtartam",
+        "Mellékhatás",
+        "Hős"
+      ],
       "items": [
-        ["Repülés", 0, 3, "mágia"], ["Láthatatlanság", 0, 2, "harc"], ["Gyors, sötétben is látó érzékelés", 0, 1, ""],
-        ["Világ körüli hatótáv", 1, 3, "tudomány"], ["Városnyi hatótáv", 1, 2, ""], ["Szobányi, pontos befolyás", 1, 1, ""],
-        ["Végtelen időtartam", 2, 3, "mágia"], ["Időmegállítás 3 másodpercre", 2, 2, "gyors"], ["Rövid, de pontos villanás", 2, 1, ""],
-        ["Nincs mellékhatás", 3, 3, ""], ["Kellemes, friss illat", 3, 1, "tudomány"], ["Kis, ártalmatlan tüsszögés", 3, 0, ""],
-        ["Legendás hős", 4, 3, "harc"], ["Laboratóriumi kísérleti alany", 4, 2, "tudomány"], ["Bátor, kitartó őrző", 4, 0, ""]
-      ]
+        [
+          "Repülés",
+          0,
+          3,
+          "mágia"
+        ],
+        [
+          "Láthatatlanság",
+          0,
+          2,
+          "harc"
+        ],
+        [
+          "Gyors, sötétben is látó érzékelés",
+          0,
+          1,
+          ""
+        ],
+        [
+          "Világ körüli hatótáv",
+          1,
+          3,
+          "tudomány"
+        ],
+        [
+          "Városnyi hatótáv",
+          1,
+          2,
+          ""
+        ],
+        [
+          "Szobányi, pontos befolyás",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Végtelen időtartam",
+          2,
+          3,
+          "mágia"
+        ],
+        [
+          "Időmegállítás 3 másodpercre",
+          2,
+          2,
+          "gyors"
+        ],
+        [
+          "Rövid, de pontos villanás",
+          2,
+          1,
+          ""
+        ],
+        [
+          "Nincs mellékhatás",
+          3,
+          3,
+          ""
+        ],
+        [
+          "Kellemes, friss illat",
+          3,
+          1,
+          "tudomány"
+        ],
+        [
+          "Kis, ártalmatlan tüsszögés",
+          3,
+          0,
+          ""
+        ],
+        [
+          "Legendás hős",
+          4,
+          3,
+          "harc"
+        ],
+        [
+          "Laboratóriumi kísérleti alany",
+          4,
+          2,
+          "tudomány"
+        ],
+        [
+          "Bátor, kitartó őrző",
+          4,
+          0,
+          ""
+        ]
+      ],
+      "start": "Egy átlagos ember, aki most fedezi fel, hogy benne van valami különleges."
     },
-    { "id": "konyvtar", "name": "Könyvtár", "random": true,
+    {
+      "id": "konyvtar",
+      "name": "Könyvtár",
+      "random": true,
       "goal": "Alakíts ki a világ legjobb könyvtárát!",
-      "slots": ["Gyűjtemény", "Olvasóterem", "Kölcsönzés", "Személyzet", "Különlegesség"],
+      "slots": [
+        "Gyűjtemény",
+        "Olvasóterem",
+        "Kölcsönzés",
+        "Személyzet",
+        "Különlegesség"
+      ],
       "items": [
-        ["Ritka kéziratgyűjtemény", 0, 3, "régi"], ["Helytörténeti archívum", 0, 2, "tudomány"], ["Gondosan rendezett alapállomány", 0, 0, ""],
-        ["Márványos olvasóterem", 1, 3, "régi"], ["Modern, üvegfalú terem", 1, 2, "modern"], ["Csendes, kényelmes sarokszoba", 1, 1, ""],
-        ["Ingyenes online kölcsönzés", 2, 3, "modern"], ["Kézi cédulás rendszer", 2, 1, "régi"], ["Egyszerű, átlátható szabályok", 2, 0, ""],
-        ["Könyvtárosok ősi tudással", 3, 3, "tudomány"], ["Lelkes önkéntesek", 3, 2, "gyerek"], ["Barátságos, segítőkész portás", 3, 1, ""],
-        ["Kódexek üvegvitrinben", 4, 3, "régi"], ["Gyerekkönyvtár játszósarokkal", 4, 2, "gyerek"], ["Népszerű képregénygyűjtemény", 4, 1, ""]
-      ]
+        [
+          "Ritka kéziratgyűjtemény",
+          0,
+          3,
+          "régi"
+        ],
+        [
+          "Helytörténeti archívum",
+          0,
+          2,
+          "tudomány"
+        ],
+        [
+          "Gondosan rendezett alapállomány",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Márványos olvasóterem",
+          1,
+          3,
+          "régi"
+        ],
+        [
+          "Modern, üvegfalú terem",
+          1,
+          2,
+          "modern"
+        ],
+        [
+          "Csendes, kényelmes sarokszoba",
+          1,
+          1,
+          ""
+        ],
+        [
+          "Ingyenes online kölcsönzés",
+          2,
+          3,
+          "modern"
+        ],
+        [
+          "Kézi cédulás rendszer",
+          2,
+          1,
+          "régi"
+        ],
+        [
+          "Egyszerű, átlátható szabályok",
+          2,
+          0,
+          ""
+        ],
+        [
+          "Könyvtárosok ősi tudással",
+          3,
+          3,
+          "tudomány"
+        ],
+        [
+          "Lelkes önkéntesek",
+          3,
+          2,
+          "gyerek"
+        ],
+        [
+          "Barátságos, segítőkész portás",
+          3,
+          1,
+          ""
+        ],
+        [
+          "Kódexek üvegvitrinben",
+          4,
+          3,
+          "régi"
+        ],
+        [
+          "Gyerekkönyvtár játszósarokkal",
+          4,
+          2,
+          "gyerek"
+        ],
+        [
+          "Népszerű képregénygyűjtemény",
+          4,
+          1,
+          ""
+        ]
+      ],
+      "start": "Egy kicsi, elfeledett könyvtárhelyiség, néhány polccal."
     }
   ]
 }

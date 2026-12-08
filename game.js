@@ -218,6 +218,7 @@ function startGame(names, themeId) {
   game = {
     themeName: theme.name,
     themeGoal: theme.goal || "",
+    themeStart: theme.start || "",
     themeId,
     slots: theme.slots,
     players: names.map((name) => ({ name, budget: settings.startingBudget, items: [] })),
@@ -354,10 +355,18 @@ function itemHtml() {
     </div>`;
 }
 
+/** Kiindulás: amiből az építmény elindul (a téma alapállapota) */
+function startHtml() {
+  return game.themeStart
+    ? `<div class="start"><span class="category">Kiindulás</span><p>${esc(game.themeStart)}</p></div>`
+    : "";
+}
+
 /** Átadó képernyő: a másik játékos ne lássa a licitet */
 function renderCover() {
   const p = game.players[game.bidder];
   frame(`
+    ${startHtml()}
     ${itemHtml()}
     <div class="panel center">
       <p>Következő licitáló: <strong>${esc(p.name)}</strong></p>

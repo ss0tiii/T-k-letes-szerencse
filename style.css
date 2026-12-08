@@ -230,3 +230,12 @@ input {
 @media (max-width: 380px) {
   .theme-list, .check-list { grid-template-columns: 1fr; }
 }
+
+/* ---------- Kiindulás ---------- */
+.start {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border-left: 4px solid var(--ink);
+}
+.start p { margin: 4px 0 0; }
