@@ -16,7 +16,7 @@ A JÁTÉK LÉNYEGE
 - Okos draft: egy üres slot többet ér, mint egy már betöltött. A duplikált elem felesleges,
   csak a slotonkénti legjobb minőség számít.
 - Szinergia: ha legalább két legjobb elemed ugyanazt a kulcsszót hordozza, bónusz jár.
-- Minőség: rossz (0), kevésbé jó (1), jó (2), nagyon jó (3). Licitálás közben titkos,
+- Minőség: gyenge (0), rendben (1), erős (2), kiváló (3). Licitálás közben titkos,
   a végeredménynél látszik.
 
 SZERKESZTÉS (themes.json)
