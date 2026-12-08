@@ -1,0 +1,232 @@
+/* ==========================================================
+   Create A Movie – stílus (mobil-first, letisztult)
+   Színek egy helyen: a :root változók átírásával könnyen hangolható.
+   ========================================================== */
+:root {
+  --bg: #f5f3ee;          /* halvány törtfehér háttér */
+  --card: #ffffff;
+  --ink: #15161a;         /* szöveg / fekete "klapni" */
+  --muted: #6b6f7a;
+  --line: #d9d6cc;
+  --accent: #f5c400;      /* klapni-sárga */
+  --win: #2f9e5b;
+  --danger: #c2410c;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Fejléc ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.top h1 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+.top small { color: var(--muted); font-size: .9rem; }
+
+.round {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+
+/* ---------- Játékoskártyák ---------- */
+.players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.player-card {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.player-card.active { border-color: var(--accent); }
+.pname {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.budget { font-size: 1.5rem; font-weight: 700; }
+.player-card summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: .85rem;
+  margin-top: 4px;
+}
+.player-card ul { margin: 6px 0 0; padding-left: 18px; font-size: .85rem; }
+
+/* ---------- Aktuális elem ---------- */
+.item-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border-top: 6px solid var(--accent);
+  padding: 20px;
+  text-align: center;
+}
+.category { font-size: .85rem; color: var(--muted); }
+.item-card h2 { margin: 6px 0; font-size: 1.5rem; line-height: 1.25; }
+.item-card p { margin: 0; color: var(--muted); }
+.tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: #fef3c7;
+  color: #854d0e;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: .75rem;
+}
+
+/* ---------- Panelek és gombok ---------- */
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.center { text-align: center; align-items: center; }
+.muted { color: var(--muted); }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.btn:focus-visible, .chip:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.ghost { background: #ebe8df; color: var(--ink); }
+.btn.full { width: 100%; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: .9rem;
+}
+input {
+  font: inherit;
+  font-size: 1.1rem;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ---------- Licitálás ---------- */
+.bid-row { display: flex; align-items: center; gap: 8px; }
+.bid-row .cur { font-size: 1.4rem; font-weight: 700; }
+.bid-row input {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+}
+.quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.error { min-height: 1.2em; margin: 0; color: var(--danger); font-size: .9rem; }
+
+/* ---------- Kör eredménye ---------- */
+.bids { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bid {
+  background: #f8f7f3;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+.bid.win { background: #dcf3e4; }
+.bid span { color: var(--muted); font-size: .9rem; }
+.bid strong { font-size: 1.3rem; }
+.result { margin: 0; text-align: center; font-weight: 600; }
+
+/* ---------- Végeredmény ---------- */
+.final-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.final-card {
+  background: #f8f7f3;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: .9rem;
+}
+.final-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.final-card ol { margin: 6px 0 0; padding-left: 18px; }
+.verdict { margin: 0; text-align: center; font-size: 1.2rem; font-weight: 700; }
+
+/* Nagyon keskeny telefonon egy oszlopba */
+@media (max-width: 380px) {
+  .players, .final-grid, .bids { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Témaválasztó ---------- */
+.h { margin: 0; font-size: 1.1rem; }
+.small { margin: 0; font-size: .85rem; }
+.theme-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-btn {
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--ink); }
+.theme-btn small { font-weight: 400; color: var(--muted); }
+.check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; font-size: .95rem; }
+.check input { width: auto; }
+@media (max-width: 380px) {
+  .theme-list, .check-list { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "startingBudget": 20,
+    "rounds": 10,
+    "maxItemsPerPlayer": 5,
+    "minBid": 1,
+    "recycleUnsold": true,
+    "tierNames": ["rossz", "kevésbé jó", "jó", "nagyon jó"]
+  },
+  "theme": {
+    "name": "Tökéletes szerencse",
+    "subtitle": "Aukciós tippjáték",
+    "currency": "$"
+  },
+  "themes": [
+    { "id": "orszag", "name": "Ország", "random": true, "items": [
+      ["Svájc", 3], ["Csád", 0], ["Norvégia", 3], ["Moldova", 1], ["Monaco", 2],
+      ["Kongó", 0], ["Új-Zéland", 2], ["Andorra", 1], ["Izland", 2]
+    ]},
+    { "id": "varos", "name": "Város", "random": true, "items": [
+      ["Velence", 3], ["Pécs", 1], ["Reykjavík", 2], ["Ulánbátor", 0], ["Kyoto", 3],
+      ["Szolnok", 0], ["Lisszabon", 2], ["Tbiliszi", 1], ["Nairobi", 1]
+    ]},
+    { "id": "banda", "name": "Zenekari feltételek", "random": true, "items": [
+      ["Saját turnébusz", 3], ["Dobos, aki mindig késik", 0], ["Lemezszerződés", 3],
+      ["Állandó próbaterem", 2], ["Új hangfal minden koncertre", 1], ["Ingyen pizza a próbákon", 1],
+      ["Rajongói klub", 2], ["Ellopott gitárok", 0], ["Menedzser, aki nem fizet", 0]
+    ]},
+    { "id": "film", "name": "Film", "random": true, "items": [
+      ["Akciófilm robbanásokkal", 2], ["Horror, ahol mindenki túlél", 0], ["Romantikus vígjáték", 1],
+      ["Oscar-díjas dráma", 3], ["Sci-fi az űrből", 2], ["Bollywood-musical", 1],
+      ["Dokumentum egy macskáról", 0], ["Western, lovakkal", 2], ["Animációs kalandfilm", 3]
+    ]},
+    { "id": "jatek", "name": "Játék", "random": true, "items": [
+      ["Nyílt világú RPG", 3], ["Puzzle, ami nem működik", 0], ["Szuperhős-akció", 2],
+      ["Versenyjáték", 1], ["Retro platformer", 2], ["Kártyajáték reklámokkal", 0],
+      ["Farmszimulátor", 1], ["Horrorjáték éjjel", 2], ["Kooperatív túlélő", 3]
+    ]},
+    { "id": "szoba", "name": "Szoba", "random": true, "items": [
+      ["Hatalmas hálószoba kilátással", 3], ["Szoba ablak nélkül", 0], ["Saját fürdőszoba", 2],
+      ["Szőnyeg, ami bűzlik", 0], ["Könyvespolcos dolgozószoba", 2], ["Kis padlástér", 1],
+      ["Pincei szoba", 0], ["Erkélyes szoba", 2], ["Légkondicionált játékszoba", 3]
+    ]},
+    { "id": "hatsokert", "name": "Hátsókert", "random": true, "items": [
+      ["Medence napozóággyal", 3], ["Vadon nőtt gaz", 0], ["Kerti grillsütő", 2],
+      ["Komposzthalom", 1], ["Trambulin", 2], ["Kerti törpék gyűjteménye", 1],
+      ["Kiszáradt kút", 0], ["Tóparti stég", 3], ["Kutyáknak szaladgáló tér", 2]
+    ]},
+    { "id": "haz", "name": "Ház", "random": true, "items": [
+      ["Villa a tengerparton", 3], ["Panel, lift nélkül, 3. emelet", 0], ["Vidéki ház nagy kerttel", 2],
+      ["Lakókocsi", 1], ["Tetőtéri lakás", 2], ["Romos ház", 0],
+      ["Faház az erdőben", 2], ["Kastélyszerű villa", 3], ["Nyaraló a Balatonnál", 1]
+    ]},
+    { "id": "magansziget", "name": "Magán sziget", "random": true, "items": [
+      ["Trópusi sziget pálmákkal", 3], ["Zátonyos, lakhatatlan szirt", 0], ["Vulkanikus sziget", 2],
+      ["Sziget saját repülőtérrel", 3], ["Jégsziget a sarkvidéken", 1], ["Elhagyott börtönsziget", 0],
+      ["Kis sziget pár fával", 1], ["Sziget saját víztoronnyal", 2], ["Wellness-szigetkomplexum", 3]
+    ]},
+    { "id": "maganbirtok", "name": "Magán birtok", "random": true, "items": [
+      ["Szőlőbirtok borpincével", 3], ["Elöntött legelő", 0], ["Lovardás birtok", 2],
+      ["Birtok víz nélkül", 0], ["Erdő vadászterülettel", 2], ["Tanya tyúkokkal", 1],
+      ["Gazdaság traktorokkal", 1], ["Kastélypark", 3], ["Teaültetvény", 2]
+    ]},
+    { "id": "haziallat", "name": "Háziállat", "random": true, "items": [
+      ["Golden retriever kölyök", 3], ["Papagáj, ami káromkodik", 1], ["Vízi teknős", 1],
+      ["Agresszív liba", 0], ["Perzsa macska", 2], ["Hörcsög", 1],
+      ["Dalmata", 2], ["Lajhár", 0], ["Póni", 2]
+    ]},
+    { "id": "etterem", "name": "Étterem", "random": true, "items": [
+      ["Michelin-csillagos étterem", 3], ["Gyorsétterem a sarkon", 1], ["Sushi bár", 2],
+      ["Kemencés pizzéria", 2], ["Éjjel nyitva tartó büfé", 1], ["Bezárt bisztró", 0],
+      ["Vegán étkező", 1], ["Halászcsárda", 2], ["Konyha nélküli étterem", 0]
+    ]},
+    { "id": "auto", "name": "Autó", "random": true, "items": [
+      ["Ferrari", 3], ["Használt Trabant", 0], ["Villanyautó", 2],
+      ["Terepjáró", 2], ["Kisteherautó defekttel", 0], ["Régi Volkswagen Bogár", 1],
+      ["Sportkabrió", 2], ["Limuzin", 3], ["Dömper", 1]
+    ]},
+    { "id": "hajo", "name": "Hajó", "random": true, "items": [
+      ["Luxusjacht", 3], ["Lyukas csónak", 0], ["Vitorlás", 2],
+      ["Kompjárat", 1], ["Kalózhajó replika", 2], ["Óceánjáró", 3],
+      ["Gumicsónak szivárgással", 0], ["Szállítóhajó", 1], ["Jéghajtó", 1]
+    ]},
+    { "id": "urhajo", "name": "Űrhajó", "random": true, "items": [
+      ["Holdra szálló űrkomp", 3], ["Hibás hajtómű", 0], ["Marsi kutatóhajó", 3],
+      ["Űrtaxi", 2], ["Rakétás bicikli", 1], ["Régi szonda", 0],
+      ["Csillagközi vontató", 2], ["Mentőkapszula", 2], ["Űrszemét-gyűjtő", 1]
+    ]},
+    { "id": "kocsma", "name": "Kocsma", "random": true, "items": [
+      ["Hangulatos söröző", 2], ["Rockklub", 2], ["Karaoke-bár", 1],
+      ["Ragadós padlójú kocsma", 0], ["Csendes borozó", 1], ["Márványpultos hotelbár", 3],
+      ["Csehó wifi nélkül", 0], ["Éjjeli pub", 1], ["Tengerparti koktélbár", 2]
+    ]},
+    { "id": "erdeikunyhó", "name": "Erdei kunyhó", "random": true, "items": [
+      ["Kunyhó tóparti stéggel", 3], ["Penészes kunyhó", 0], ["Fakunyhó kandallóval", 2],
+      ["Lakatlan fakunyhó", 1], ["Lombházi lakás", 2], ["Beázó tető", 0],
+      ["Vadászles", 1], ["Borostyán-erdészház", 2], ["Kunyhó medvefigyelmeztetéssel", 0]
+    ]},
+    { "id": "ekszer", "name": "Ékszer", "random": true, "items": [
+      ["Gyémántgyűrű", 3], ["Műbizsu", 0], ["Ezüstláncok", 2],
+      ["Antik óra", 2], ["Smaragdnyaklánc", 3], ["Kétbalkezes karkötő", 1],
+      ["Zárható ékszerdoboz", 1], ["Rozsdás fülbevaló", 0], ["Gyöngysor", 2]
+    ]},
+    { "id": "szupererő", "name": "Szupererő", "random": true, "items": [
+      ["Repülés", 3], ["Hajszárítóval hangolás", 0], ["Láthatatlanság", 2],
+      ["Időmegállítás 3 másodpercre", 3], ["Állatokkal beszélni", 1], ["Erős szaglás", 1],
+      ["Tűzoltás tenyérből", 2], ["Lebegés fürdés közben", 0], ["Gondolatolvasás (néha)", 1]
+    ]},
+    { "id": "konyvtar", "name": "Könyvtár", "random": true, "items": [
+      ["Ritka kéziratgyűjtemény", 3], ["Kölcsönzési tilalom", 0], ["Csak képregények", 1],
+      ["Régi lexikonok", 1], ["Nagy olvasóterem", 2], ["Gyerekkönyvtár", 1],
+      ["Üres polcok", 0], ["Kódexek üvegvitrinben", 3], ["Helytörténeti archívum", 2]
+    ]}
+  ]
+}
