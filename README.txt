@@ -11,6 +11,8 @@ TÉMÁK (jelenleg 4)
 - Álom város készítés
 - Álom fúvószenekar készítés
 Témánként 50 elem, öt slottal (slotonként 10 elem).
+A fúvószenekar alapja: 1 fuvola, 1 klarinét, 2 trombita, 1 harsona, 1 tuba, 1 dob. Csak ünnepi zenét játszanak,
+de bővíthetik a hangszerállományt, a zenepalettát, a fellépési lehetőségeket és a körülményeket.
 
 A JÁTÉK LÉNYEGE
 - Minden téma egy építmény öt slottal (pl. Ország: Főváros, Éghajlat, Gazdaság, Hadsereg, Kultúra).
@@ -19,14 +21,18 @@ A JÁTÉK LÉNYEGE
   * Nyílt licit: váltott emelések, mindenki látja a legmagasabb licitet. Aki passzol, a kör véget ér,
     és a legmagasabb licit nyer.
 - A legmagasabb licit nyer, az összeg levonódik a keretből.
-- Döntetlen vagy senki nem licitál: az elem a sor végére kerül (egyszer), másodszor kiesik.
-- Egy játékos legfeljebb öt elemet nyerhet, a játék legfeljebb tíz körös.
+- Játszma hossza témánként választható: 10 kör 20 € kezdőkerettel, vagy 20 kör 40 € kezdőkerettel.
+- Egy játékos legfeljebb öt elemet nyerhet (öt slot). A játék véget ér, ha elfogy a kör, az elem, vagy
+  mindkét játékos elérte az ötös limitet vagy kifogyott a keretből.
+- Ha nincs nyertes (mindenki passzolt, vagy titkos licitnél azonos összeget tippeltek), a kör nem számít
+  bele a körszámba, az elem pedig a sor végére kerül (egyszer).
 - Pontozás: minden betöltött slot 1 pont. Duplikált slot felesleges (0 pont).
   Szinergia: ha legalább két slotodban ugyanaz a kulcsszó szerepel, +2 pont kulcsszavanként.
 - Okos draft: az üres slot többet ér, és a kulcsszavakat érdemes összehangolni.
 
 SZERKESZTÉS (themes.json)
-- settings: startingBudget, rounds, maxItemsPerPlayer, minBid, recycleUnsold, slotPoints, synergyBonus
+- settings: maxItemsPerPlayer, minBid, recycleUnsold, slotPoints, synergyBonus (a startingBudget és a rounds a játszmahossztól függ)
 - theme: a játék neve, alcíme, pénznem (€)
+- A játszmahossz-választót (10/20 kör, 20/40 €) a game.js GAME_LENGTHS tömbje tartalmazza.
 - themes: témák listája. Minden téma: id, name, random, goal, start, slots (5 db), items
   Elem: ["Cím", slotIndex, "kulcsszó"]  (a kulcsszó lehet üres: "")

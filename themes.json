@@ -816,63 +816,63 @@
       "id": "alomfuvos",
       "name": "Álom fúvószenekar készítés",
       "random": true,
-      "goal": "Állíts össze egy díjnyertes fúvós zenekart!",
-      "start": "Egy helyi fúvószenekar, amely a városi ünnepre készül.",
+      "goal": "Fejleszd a fúvószenekart, és szerezz hozzá fellépéseket!",
+      "start": "Egy fuvola, egy klarinét, két trombita, egy harsona, egy tuba és egy dob alkotja a zenekart, amely csak ünnepi zenét játszik.",
       "slots": [
-        "Karnagy",
-        "Repertoár",
-        "Hangszerek",
-        "Fellépési hely",
-        "Közönség"
+        "Hangszerállomány",
+        "Zenepaletta",
+        "Fellépési lehetőség",
+        "Körülmények",
+        "Vezetés"
       ],
       "items": [
         [
-          "Díjnyertes karnagy",
-          0,
-          "klasszikus"
-        ],
-        [
-          "Lelkes, tapasztalt vezető",
+          "Második trombita, fényes hangzással",
           0,
           "ünnepi"
         ],
         [
-          "Fiatal, ambiciózus karnagy",
-          0,
-          "modern"
-        ],
-        [
-          "Nemzetközileg elismert zeneszerző-karnagy",
+          "Új altfuvola-készlet",
           0,
           "klasszikus"
         ],
         [
-          "Hagyományőrző, tiszteletre méltó mester",
+          "Basszusklarinét a mélyebb hangokért",
+          0,
+          "klasszikus"
+        ],
+        [
+          "Szaxofon-szekció kiegészítő hangszínnel",
+          0,
+          "modern"
+        ],
+        [
+          "Pergődob és lábdob szett",
+          0,
+          "menet"
+        ],
+        [
+          "Basszus-tuba pótlása, nagyobb mélységgel",
+          0,
+          "klasszikus"
+        ],
+        [
+          "Hordozható kürtök díszítéssel",
+          0,
+          "menet"
+        ],
+        [
+          "Elektromos basszus a modern darabokhoz",
+          0,
+          "modern"
+        ],
+        [
+          "Harangjáték a templomi ünnepekre",
           0,
           "tradíció"
         ],
         [
-          "Friss szemléletű, rockos ízű vezető",
-          0,
-          "modern"
-        ],
-        [
-          "Gyerekeket is tanító karnagy",
-          0,
-          "menet"
-        ],
-        [
-          "Szívélyes, kedves kórusvezető",
-          0,
-          "ünnepi"
-        ],
-        [
-          "Tapasztalt katonai zenekar-karnagy",
-          0,
-          "menet"
-        ],
-        [
-          "Okos, türelmes, megbízható karnagy",
+          "Cimbalom a népies ünnepekre",
           0,
           "tradíció"
         ],
@@ -882,7 +882,7 @@
           "ünnepi"
         ],
         [
-          "Modern filmzenei feldolgozások",
+          "Filmzenei feldolgozások fúvósra",
           1,
           "modern"
         ],
@@ -892,17 +892,12 @@
           "klasszikus"
         ],
         [
-          "Menetindulók a főtéri ünnepekre",
-          1,
-          "menet"
-        ],
-        [
           "Népdal-feldolgozások",
           1,
           "tradíció"
         ],
         [
-          "Latin táncok és salsa",
+          "Latin ritmusú táncdalok",
           1,
           "modern"
         ],
@@ -912,169 +907,174 @@
           "ünnepi"
         ],
         [
-          "Operarészletek fúvósra",
+          "Operarészletek fúvós hangzásban",
           1,
           "klasszikus"
         ],
         [
-          "Pop-slágerek fúvós hangzásban",
+          "Pop-slágerek fúvós átirata",
           1,
           "modern"
         ],
         [
-          "Helyi himnuszok és dalok",
+          "Helyi himnusz és nemzeti dalok",
           1,
           "tradíció"
         ],
         [
-          "Új rézfúvós készlet",
-          2,
-          "klasszikus"
-        ],
-        [
-          "Hordozható, megbízható kürtök",
-          2,
-          "menet"
-        ],
-        [
-          "Hangolt ütős felszerelés",
-          2,
-          "menet"
-        ],
-        [
-          "Fényes, szépen csillogó tubák",
-          2,
-          "ünnepi"
-        ],
-        [
-          "Mély hangú basszuskürt",
-          2,
-          "klasszikus"
-        ],
-        [
-          "Modern elektronikus ütőhangszerek",
-          2,
+          "Jazz-standardek big band hangzással",
+          1,
           "modern"
-        ],
-        [
-          "Egységes, díszes egyenruhák",
-          2,
-          "tradíció"
-        ],
-        [
-          "Kiváló minőségű fafúvók",
-          2,
-          "klasszikus"
-        ],
-        [
-          "Hangos, lendületes pergődobok",
-          2,
-          "menet"
-        ],
-        [
-          "Egyedi kézműves szaxofonok",
-          2,
-          "modern"
-        ],
-        [
-          "Operaház színpada",
-          3,
-          "klasszikus"
         ],
         [
           "Városi díszvonulás",
-          3,
+          2,
           "menet"
         ],
         [
-          "Hangulatos vidéki kultúrház",
-          3,
-          "tradíció"
+          "Templomi ünnepi mise",
+          2,
+          "ünnepi"
         ],
         [
           "Szabadtéri fesztiválszínpad",
-          3,
+          2,
           "modern"
         ],
         [
-          "Templomi ünnepi mise",
-          3,
-          "ünnepi"
-        ],
-        [
-          "Történelmi vár udvara",
-          3,
-          "tradíció"
-        ],
-        [
-          "Tengerparti sétány esténként",
-          3,
-          "ünnepi"
-        ],
-        [
-          "Nagy stadion szünetében",
-          3,
-          "modern"
-        ],
-        [
-          "Kastélypark szerenádjai",
-          3,
+          "Operaház előcsarnoka",
+          2,
           "klasszikus"
         ],
         [
           "Karácsonyi vásár főtere",
+          2,
+          "menet"
+        ],
+        [
+          "Falusi aratóünnep",
+          2,
+          "tradíció"
+        ],
+        [
+          "Esküvői és családi ünnepségek",
+          2,
+          "ünnepi"
+        ],
+        [
+          "Nemzeti ünnep díszünnepsége",
+          2,
+          "tradíció"
+        ],
+        [
+          "Tengerparti sétány esti koncertje",
+          2,
+          "modern"
+        ],
+        [
+          "Történelmi vár udvara",
+          2,
+          "klasszikus"
+        ],
+        [
+          "Állandó próbaterem",
+          3,
+          "tradíció"
+        ],
+        [
+          "Önkormányzati támogatás",
+          3,
+          "ünnepi"
+        ],
+        [
+          "Szponzor, aki egyenruhát ad",
+          3,
+          "modern"
+        ],
+        [
+          "Nyári fesztiválszezon",
           3,
           "menet"
         ],
         [
-          "Ünneplő tömeg",
-          4,
-          "ünnepi"
-        ],
-        [
-          "Lelkes gyerekek a parkban",
-          4,
+          "Saját buszos utazás",
+          3,
           "menet"
         ],
         [
-          "Szeretetteljes helyi közönség",
-          4,
+          "Rendszeres, hétvégi próbarend",
+          3,
           "tradíció"
         ],
         [
-          "Klasszikus zenét kedvelő hallgatóság",
+          "Hangstúdió felvételekhez",
+          3,
+          "modern"
+        ],
+        [
+          "Helyi iskola zenei programja",
+          3,
+          "ünnepi"
+        ],
+        [
+          "Ingyenes hangszerjavítás",
+          3,
+          "klasszikus"
+        ],
+        [
+          "Megbízható hangtechnikus",
+          3,
+          "modern"
+        ],
+        [
+          "Díjnyertes karnagy",
           4,
           "klasszikus"
         ],
         [
-          "Fiatal, táncos fesztiválközönség",
-          4,
-          "modern"
-        ],
-        [
-          "Hálás idősek a hangversenyen",
-          4,
-          "tradíció"
-        ],
-        [
-          "Díszes ünnepi közönség",
+          "Lelkes, tapasztalt vezető",
           4,
           "ünnepi"
         ],
         [
-          "Büszke városlakók a menetben",
-          4,
-          "menet"
-        ],
-        [
-          "Lelkes rajongótábor",
+          "Fiatal, ambiciózus karnagy",
           4,
           "modern"
         ],
         [
-          "Nemzetközi turisták",
+          "Hagyományőrző mester",
+          4,
+          "tradíció"
+        ],
+        [
+          "Gyerekeket is tanító karnagy",
+          4,
+          "menet"
+        ],
+        [
+          "Nemzetközileg elismert zeneszerző-karnagy",
           4,
           "klasszikus"
+        ],
+        [
+          "Okos, türelmes karnagy",
+          4,
+          "tradíció"
+        ],
+        [
+          "Rockos ízű, friss szemléletű vezető",
+          4,
+          "modern"
+        ],
+        [
+          "Tapasztalt katonai zenekar-karnagy",
+          4,
+          "menet"
+        ],
+        [
+          "Szívélyes kórusvezető-típusú karnagy",
+          4,
+          "ünnepi"
         ]
       ]
     }

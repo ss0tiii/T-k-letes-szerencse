@@ -30,6 +30,21 @@ let game = null;            // aktuális játék állapota
 let setupNames = ["Játékos 1", "Játékos 2"];
 let randomIds = new Set();  // mely témák szerepeljenek a véletlenben
 let bidMode = "sealed";     // "sealed" = titkos licit, "open" = nyílt licit
+let lengthId = "rovid";     // a választott játszmahossz azonosítója
+
+/** Játszmahossz: 10 kör / 20 € vagy 20 kör / 40 € */
+const GAME_LENGTHS = [
+  { id: "rovid", rounds: 10, budget: 20 },
+  { id: "hosszu", rounds: 20, budget: 40 },
+];
+
+/** A választott hosszt beállítja a játék beállításaiba */
+function applyLength(id) {
+  const len = GAME_LENGTHS.find((l) => l.id === id) || GAME_LENGTHS[0];
+  lengthId = len.id;
+  settings.rounds = len.rounds;
+  settings.startingBudget = len.budget;
+}
 const app = document.getElementById("app");
 const $ = (sel) => document.querySelector(sel);
 
@@ -122,6 +137,7 @@ function init(raw) {
   }
   config = raw;
   settings = { ...DEFAULTS, ...(raw.settings || {}) };
+  applyLength(lengthId);
   cur = (raw.theme && raw.theme.currency) || "€";
   // Alapértelmezetten a "random": true témák szerepelnek a véletlenben
   randomIds = new Set(raw.themes.filter((t) => t.random !== false).map((t) => t.id));
@@ -176,6 +192,16 @@ function renderSetup(msg = "") {
     </div>
 
     <div class="panel">
+      <h2 class="h">Játszma hossza</h2>
+      <div class="mode-list">
+        ${GAME_LENGTHS.map((l) => `
+          <button class="mode-btn ${lengthId === l.id ? "active" : ""}" data-len="${l.id}">
+            <strong>${l.rounds} kör</strong><small>Kezdőkeret: ${cur}${l.budget}</small>
+          </button>`).join("")}
+      </div>
+    </div>
+
+    <div class="panel">
       <h2 class="h">Licitálás módja</h2>
       <div class="mode-list">
         <button class="mode-btn ${bidMode === "sealed" ? "active" : ""}" data-mode="sealed">
@@ -224,7 +250,10 @@ function renderSetup(msg = "") {
     if (ids.length === 0) return renderSetup("Jelölj be legalább egy témát a véletlenhez!");
     startGame(setupNames, ids[Math.floor(Math.random() * ids.length)]);
   };
-  document.querySelectorAll(".mode-btn").forEach((b) => {
+  document.querySelectorAll("[data-len]").forEach((b) => {
+    b.onclick = () => { readNames(); applyLength(b.dataset.len); renderSetup(); };
+  });
+  document.querySelectorAll("[data-mode]").forEach((b) => {
     b.onclick = () => { readNames(); bidMode = b.dataset.mode; renderSetup(); };
   });
   document.querySelectorAll("[data-rand]").forEach((c) => {
@@ -242,6 +271,7 @@ function startGame(names, themeId) {
     themeStart: theme.start || "",
     themeId,
     mode: bidMode,
+    starts: 0,
     slots: theme.slots,
     players: names.map((name) => ({ name, budget: settings.startingBudget, items: [] })),
     queue: shuffle(pool),  // véletlen sorrend
@@ -270,7 +300,8 @@ function nextRound() {
   game.message = "";
   if (game.mode === "open") {
     // Nyílt licitnél a kezdő játékos körönként váltakozik, nincs átadás
-    game.bidder = (game.round - 1) % game.players.length;
+    game.bidder = game.starts % game.players.length;
+    game.starts++;
     game.stage = "bid";
   } else {
     game.bidder = 0;
@@ -339,6 +370,9 @@ function resolveRound() {
     w.items.push({ ...game.current, paid: top });   // megkapja az elemet
     result = { winner: leaders[0], text: `${w.name} megszerezte! (${money(top)})` };
   }
+
+  // Ha nincs nyertes (mindenki passzolt, vagy azonos licit), a kör nem számít bele a körszámba
+  if (result.winner === null) game.round--;
 
   // Ha nem kelt el: a sor végére kerülhet egyszer, különben kiesik
   if (result.winner === null) {
